@@ -11,6 +11,7 @@ import {
 import {
   clearAccessGateCookies,
   deviceIsTrusted,
+  secondStepExempt,
   issueUserChallenge,
   setUserVerified,
 } from "../../../../utils/auth/step-up-server";
@@ -100,7 +101,7 @@ export async function POST(request: NextRequest) {
   // A browser this account signed in on within the trust window is let
   // straight through. The check runs after the password and the role check,
   // so a trusted browser still cannot get in on a wrong password.
-  if (await deviceIsTrusted(data.user.id)) {
+  if (secondStepExempt(data.user.email) || await deviceIsTrusted(data.user.id)) {
     await setUserVerified({
       userId: data.user.id,
       sessionId,

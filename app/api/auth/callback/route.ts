@@ -15,6 +15,7 @@ import {
 import {
   clearAccessGateCookies,
   deviceIsTrusted,
+  secondStepExempt,
   issueUserChallenge,
   setUserVerified,
 } from "../../../../utils/auth/step-up-server";
@@ -97,7 +98,7 @@ export async function GET(request: NextRequest) {
 
       // Same trust window as the password path: a sign-in on this browser
       // inside it means Google sign-in does not ask for a code.
-      if (await deviceIsTrusted(user.id)) {
+      if (secondStepExempt(user.email) || await deviceIsTrusted(user.id)) {
         await setUserVerified({
           userId: user.id,
           sessionId,

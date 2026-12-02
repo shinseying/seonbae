@@ -111,6 +111,18 @@ export async function setUserVerified(input: {
   );
 }
 
+// Accounts that sign in with the password alone, by owner decision on
+// 2026-12-02. Only the user step is skipped; the password and role checks
+// still run.
+const SECOND_STEP_EXEMPT_EMAILS = new Set([
+  "bookstudy0110@gmail.com",
+  "ohbg09002@gmail.com",
+]);
+
+export function secondStepExempt(email: string | null | undefined) {
+  return SECOND_STEP_EXEMPT_EMAILS.has((email || "").trim().toLowerCase());
+}
+
 /** True when this account signed in on this browser inside the window. */
 export async function deviceIsTrusted(userId: string) {
   const cookieStore = await cookies();
