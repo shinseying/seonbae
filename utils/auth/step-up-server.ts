@@ -112,8 +112,8 @@ export async function setUserVerified(input: {
 }
 
 // Accounts that sign in with the password alone, by owner decision on
-// 2026-12-02. Only the user step is skipped; the password and role checks
-// still run.
+// 2026-12-02, and open billing without its code (2026-12-03). The password
+// and role checks still run.
 const SECOND_STEP_EXEMPT_EMAILS = new Set([
   "bookstudy0110@gmail.com",
   "ohbg09002@gmail.com",

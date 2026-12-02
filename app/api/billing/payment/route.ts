@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "../../../../utils/supabase/server";
 import { createAdminClient } from "../../../../utils/supabase/admin";
 import { BILLING_ACCESS_COOKIE, readBillingAccess } from "../../../../utils/auth/portal-otp";
+import { secondStepExempt } from "../../../../utils/auth/step-up-server";
 import { loadBillingItems, monthStatement } from "../../../../utils/billing/statement";
 import { chkfake, inipayConfig, newOrderId } from "../../../../utils/billing/inipay";
 
@@ -28,7 +29,10 @@ export async function POST(request: NextRequest) {
   if (profile?.role !== "parent" || profile.account_status !== "approved") {
     return errorResponse("보호자 계정만 이용할 수 있습니다.", 403);
   }
-  if (!readBillingAccess(request.cookies.get(BILLING_ACCESS_COOKIE)?.value, user.id, request.headers)) {
+  if (
+    !secondStepExempt(user.email)
+    && !readBillingAccess(request.cookies.get(BILLING_ACCESS_COOKIE)?.value, user.id, request.headers)
+  ) {
     return errorResponse("결제 내역 잠금을 다시 해제해 주세요.", 403);
   }
 

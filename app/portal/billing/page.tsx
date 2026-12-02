@@ -6,6 +6,7 @@ import {
   BILLING_ACCESS_COOKIE,
   readBillingAccess,
 } from "../../../utils/auth/portal-otp";
+import { secondStepExempt } from "../../../utils/auth/step-up-server";
 import { loadBillingItems, type BillingLineItem } from "../../../utils/billing/statement";
 import { inipayConfig } from "../../../utils/billing/inipay";
 import { type PaidMonth, type PaymentResult } from "./BillingClient";
@@ -40,10 +41,11 @@ export default async function BillingPage({
     user.id,
     requestHeaders,
   );
+  const unlocked = Boolean(access) || secondStepExempt(user.email);
 
   let items: BillingLineItem[] = [];
   let paidMonths: PaidMonth[] = [];
-  if (access) {
+  if (unlocked) {
     items = await loadBillingItems(user.id);
     paidMonths = await loadPaidMonths(user.id);
   }
@@ -55,7 +57,7 @@ export default async function BillingPage({
   return (
     <main className={styles.page}>
       <BillingPageContent
-        locked={!access}
+        locked={!unlocked}
         accessExpiresAt={access?.expiresAt ?? null}
         // Phone OTP is off until SMS delivery is provisioned.
         methods={{ email: Boolean(profile.email || user.email), phone: false }}
