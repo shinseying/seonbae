@@ -5,7 +5,7 @@ import { usePortalText } from "./PortalLocale";
 import styles from "./complaint.module.css";
 
 export default function ComplaintForm() {
-  const { text: l } = usePortalText();
+  const { text: l, apiText } = usePortalText();
   const [body, setBody] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -22,7 +22,7 @@ export default function ComplaintForm() {
         body: JSON.stringify({ body }),
       });
       const result = await response.json().catch(() => null);
-      if (!response.ok) throw new Error(result?.error || l("접수하지 못했습니다.", "Could not submit."));
+      if (!response.ok) throw new Error(apiText(result?.error, "접수하지 못했습니다.", "Could not submit."));
       setTone("ok");
       setMessage(l("선배팀에 전달되었습니다.", "Sent to the Seonbae team."));
       setBody("");

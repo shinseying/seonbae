@@ -37,7 +37,7 @@ export default function HomeworkList({
   assignments: HomeworkItem[];
   role: "student" | "parent";
 }) {
-  const { locale, text: l } = usePortalText();
+  const { locale, text: l, apiText } = usePortalText();
   const [items, setItems] = useState(assignments);
   const [filter, setFilter] = useState<HomeworkGroup>(() => firstPopulatedGroup(assignments));
   const [selectedId, setSelectedId] = useState<number | null>(assignments[0]?.id ?? null);
@@ -75,7 +75,7 @@ export default function HomeworkList({
     try {
       const response = await fetch("/api/homework", { method: "POST", body: form });
       const result = await response.json().catch(() => null);
-      if (!response.ok) throw new Error(result?.error || l("과제를 제출하지 못했습니다.", "The assignment could not be turned in."));
+      if (!response.ok) throw new Error(apiText(result?.error, "과제를 제출하지 못했습니다.", "The assignment could not be turned in."));
       const uploaded = form.get("studentAttachment");
       setItems((current) => current.map((row) => row.id === item.id ? {
         ...row,
@@ -106,7 +106,7 @@ export default function HomeworkList({
         body: JSON.stringify({ action: "undo", assignmentId: item.id }),
       });
       const result = await response.json().catch(() => null);
-      if (!response.ok) throw new Error(result?.error || l("제출을 취소하지 못했습니다.", "The turn-in could not be undone."));
+      if (!response.ok) throw new Error(apiText(result?.error, "제출을 취소하지 못했습니다.", "The turn-in could not be undone."));
       setItems((current) => current.map((row) => row.id === item.id ? {
         ...row,
         status: "todo",

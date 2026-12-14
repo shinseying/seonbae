@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { serverText } from "../../utils/i18n/server";
 import { createClient } from "../../utils/supabase/server";
 import { classroomStudentIds } from "../../utils/classrooms/students";
 import PortalDashboard, {
@@ -11,6 +12,7 @@ export const dynamic = "force-dynamic";
 
 export default async function PortalPage() {
   const supabase = await createClient();
+  const { text: l } = await serverText();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -42,7 +44,7 @@ export default async function PortalPage() {
       for (const student of students ?? []) {
         studentNames.set(
           student.id,
-          student.full_name || student.email || "학생",
+          student.full_name || student.email || l("학생", "Student"),
         );
       }
     }
@@ -52,7 +54,7 @@ export default async function PortalPage() {
       profile?.full_name
         || user.user_metadata?.full_name
         || user.email?.split("@")[0]
-        || "학생",
+        || l("학생", "Student"),
     );
   }
 
@@ -83,7 +85,7 @@ export default async function PortalPage() {
     const tutor = Array.isArray(row.tutors) ? row.tutors[0] : row.tutors;
     return {
       id: row.id,
-      studentName: studentNames.get(row.user_id) || "학생",
+      studentName: studentNames.get(row.user_id) || l("학생", "Student"),
       sessionDate: row.session_date,
       startsAt: row.starts_at,
       durationMinutes: row.duration_minutes,
@@ -160,7 +162,7 @@ export default async function PortalPage() {
           profile?.full_name
           || user.user_metadata?.full_name
           || user.email?.split("@")[0]
-          || "회원",
+          || l("회원", "Member"),
         email: profile?.email || user.email || "",
         role: isParent ? "parent" : "student",
       }}

@@ -46,7 +46,7 @@ export default function TermsPage() {
         <article className={styles.document}>
           <p className={styles.notice}>
             시행일: 2026년 12월 14일 · 서비스 제공자: 선배(Seonbae) · 문의:{" "}
-            <a href="mailto:admissions@seonbaetutor.com">admissions@seonbaetutor.com</a>
+            admissions@seonbaetutor.com으로 연락해 주세요.
           </p>
 
           <section id="scope">
@@ -146,7 +146,7 @@ export default function TermsPage() {
             </ul>
             <h3>6.3 환불 신청</h3>
             <ul>
-              <li>환불을 원하시는 경우 <a href="mailto:admissions@seonbaetutor.com">선배 고객센터</a>를 통해 신청해 주시기 바랍니다.</li>
+              <li>환불을 원하시는 경우 선배 고객센터 이메일 admissions@seonbaetutor.com으로 연락해 주시기 바랍니다.</li>
               <li>환불 금액 및 처리 절차는 실제 수업 진행 내역과 환불 신청 시점을 기준으로 확인합니다.</li>
             </ul>
           </section>
@@ -227,7 +227,7 @@ function LegalHeader() {
         <img src="/logo.png" alt="" width="40" height="40" />
         <strong>선배</strong><span>SEONBAE · EST. 2026</span>
       </Link>
-      <nav><Link href="/privacy">개인정보 처리방침</Link><Link href="/en/terms?lang=en">EN</Link><Link href="/">홈으로 ↗</Link></nav>
+      <nav><Link href="/privacy">개인정보 처리방침</Link><a href="/en/terms?lang=en">EN</a><Link href="/">홈으로 ↗</Link></nav>
     </header>
   );
 }

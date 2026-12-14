@@ -47,7 +47,7 @@ export default function ClassroomView({
   classroomLimit?: number;
   slotRequestPending?: boolean;
 }) {
-  const { text: l } = usePortalText();
+  const { text: l, apiText } = usePortalText();
   const router = useRouter();
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -65,7 +65,7 @@ export default function ClassroomView({
       });
       const result = await response.json().catch(() => null);
       if (!response.ok) {
-        setMessage(result?.error || l("참여 요청을 보내지 못했습니다.", "Could not send the request."));
+        setMessage(apiText(result?.error, "참여 요청을 보내지 못했습니다.", "Could not send the request."));
         return;
       }
       setMessage(l("참여 요청을 보냈습니다. 튜터가 수락하면 교실이 열립니다.", "Request sent. The classroom opens once the tutor accepts."));
@@ -90,7 +90,7 @@ export default function ClassroomView({
       });
       const result = await response.json().catch(() => null);
       if (!response.ok) {
-        setMessage(result?.error || l("처리하지 못했습니다.", "Could not process."));
+        setMessage(apiText(result?.error, "처리하지 못했습니다.", "Could not process."));
         return false;
       }
       router.refresh();

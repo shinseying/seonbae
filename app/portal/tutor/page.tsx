@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { serverText } from "../../../utils/i18n/server";
 import { createClient } from "../../../utils/supabase/server";
 import { requireSignedTutorContract } from "../../../utils/contracts/tutor-signature";
 import type { ClassroomOption, PortalBooking } from "../BookingsPanel";
@@ -11,6 +12,7 @@ export const dynamic = "force-dynamic";
 
 export default async function TutorPortalPage() {
   const supabase = await createClient();
+  const { text: l } = await serverText();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -76,7 +78,7 @@ export default async function TutorPortalPage() {
     .order("created_at", { ascending: true });
   const classroomOptions: ClassroomOption[] = (roomRows ?? []).map((row) => ({
     id: row.id,
-    title: row.title || `교실 ${row.id}`,
+    title: row.title || l(`교실 ${row.id}`, `Classroom ${row.id}`),
     hasSeat: Boolean(row.student_id),
   }));
 
@@ -102,7 +104,7 @@ export default async function TutorPortalPage() {
     studentName:
       studentMap.get(row.user_id)?.full_name
       || studentMap.get(row.user_id)?.email
-      || "학생",
+      || l("학생", "Student"),
     sessionDate: row.session_date,
     startsAt: row.starts_at,
     durationMinutes: row.duration_minutes,
@@ -124,7 +126,7 @@ export default async function TutorPortalPage() {
           profile.full_name
           || user.user_metadata?.full_name
           || user.email?.split("@")[0]
-          || "튜터",
+          || l("튜터", "Tutor"),
         email: profile.email || user.email || "",
         registryId: profile.tutor_registry_id,
       }}

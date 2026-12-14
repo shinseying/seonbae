@@ -32,10 +32,18 @@ function subscribe(callback: () => void) {
   const onStorage = (event: StorageEvent) => {
     if (event.key === STORAGE_KEY) callback();
   };
+  // Back can restore a page from memory, with the language it had then. Next
+  // restores its own state on this event and drops a refresh already under way,
+  // so wait for it to finish.
+  const onPageShow = (event: PageTransitionEvent) => {
+    if (event.persisted) window.setTimeout(callback);
+  };
   window.addEventListener("storage", onStorage);
+  window.addEventListener("pageshow", onPageShow);
   window.addEventListener(CHANGE_EVENT, callback);
   return () => {
     window.removeEventListener("storage", onStorage);
+    window.removeEventListener("pageshow", onPageShow);
     window.removeEventListener(CHANGE_EVENT, callback);
   };
 }
@@ -43,6 +51,12 @@ function subscribe(callback: () => void) {
 export function useSeonbaeLocale() {
   const serverLocale = useContext(ServerLocaleContext);
   return useSyncExternalStore(subscribe, readLocale, () => serverLocale);
+}
+
+/** API messages are Korean only, so an English reader gets the caller's line. */
+export function localizeApiMessage(locale: SeonbaeLocale, value: unknown, ko: string, en: string) {
+  if (typeof value === "string" && value.trim() && (locale === "ko" || !/[가-힣]/.test(value))) return value;
+  return locale === "ko" ? ko : en;
 }
 
 export function setSeonbaeLocale(locale: SeonbaeLocale) {

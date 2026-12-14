@@ -9,11 +9,14 @@ import "./globals.css";
 const TITLE = "검증된 튜터를 찾는 가장 확실한 방법 | 선배";
 const DESCRIPTION =
   "서울대·고려대·연세대 재외국민 네트워크에서 직접 검증한 IB, AP, SAT, A-Level, IGCSE 튜터를 만나보세요.";
+const TITLE_EN = "Verified tutors from Korea's top universities | Seonbae";
+const DESCRIPTION_EN =
+  "Live online tutoring from verified Seoul National University, Korea University, and Yonsei University students.";
 
 // Portal/auth routes render through Next while the public pages are rewritten to
 // the Astro build, so the icon and share card have to be declared in both places
 // or a link shared from /login previews differently from one shared from /.
-export const metadata: Metadata = {
+const metadata: Metadata = {
   metadataBase: new URL("https://www.seonbaetutor.com"),
   title: TITLE,
   description: DESCRIPTION,
@@ -45,6 +48,19 @@ export const metadata: Metadata = {
     images: ["/og-image.png"],
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const pathname = (await headers()).get("x-seonbae-pathname") || "/";
+  const locale = parseLocale((await cookies()).get(LOCALE_COOKIE)?.value) ?? pairedPage(pathname)?.locale;
+  if (locale !== "en") return metadata;
+  const english = { title: TITLE_EN, description: DESCRIPTION_EN };
+  return {
+    ...metadata,
+    ...english,
+    openGraph: { ...metadata.openGraph, ...english, locale: "en_US" },
+    twitter: { ...metadata.twitter, ...english },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#163a51",

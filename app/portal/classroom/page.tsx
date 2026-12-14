@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createAdminClient } from "../../../utils/supabase/admin";
+import { serverText } from "../../../utils/i18n/server";
 import { createClient } from "../../../utils/supabase/server";
 import ClassroomView, {
   type Classroom,
@@ -13,6 +14,7 @@ export const dynamic = "force-dynamic";
 // student, the tutor, and any approved parent all read the same room.
 export default async function ClassroomPage() {
   const supabase = await createClient();
+  const { text: l } = await serverText();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -137,7 +139,7 @@ export default async function ClassroomPage() {
           .in("classroom_id", classroomIds),
       ]);
 
-    const studentName = new Map((students ?? []).map((row) => [row.id, row.full_name || row.email || "학생"]));
+    const studentName = new Map((students ?? []).map((row) => [row.id, row.full_name || row.email || l("학생", "Student")]));
     const tutorName = new Map((tutors ?? []).map((row) => [row.registry_id, row.name]));
     const bookingSubject = new Map((bookings ?? []).map((row) => [row.classroom_id, row.subject]));
     const lastSeen = new Map((reads ?? []).map((row) => [row.classroom_id, row.last_seen_at]));
@@ -169,11 +171,11 @@ export default async function ClassroomPage() {
 
       return {
         id: row.id,
-        title: row.title || `${row.student_id ? studentName.get(row.student_id) : "빈 자리"} · ${tutorName.get(row.tutor_registry_id) || row.tutor_registry_id}`,
+        title: row.title || `${row.student_id ? studentName.get(row.student_id) : l("빈 자리", "Open seat")} · ${tutorName.get(row.tutor_registry_id) || row.tutor_registry_id}`,
         // Classrooms have no subject of their own: the latest lesson names it,
         // and until there is one, the match request that filled the seat.
         subject: lessons.find((item) => item.zoom_status !== "cancelled")?.subject || bookingSubject.get(row.id) || "",
-        studentName: row.student_id ? (studentName.get(row.student_id) || "학생") : "",
+        studentName: row.student_id ? (studentName.get(row.student_id) || l("학생", "Student")) : "",
         // Without read state every room would look new forever, so show nothing.
         updatedAt: readsError ? null : unseenUpdate(updates, lastSeen.get(row.id)),
       };

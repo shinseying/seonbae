@@ -8,6 +8,7 @@ import FAQ from '../components/FAQ.astro';
 import RateBrowser from '../components/RateBrowser.astro';
 import Button from '../components/Button.astro';
 import { won } from '../lib/format';
+import { localeFromPath } from '../i18n/locale';
 import { priceRange, pricePoints, rates, type CurriculumSlug } from '../data/rates';
 import { examPriceRange } from '../data/exams';
 import T from '../components/T.astro';
@@ -84,7 +85,7 @@ const faqs = [
         </div>
         <div class="rates-head__note">
           <p class="body"><T en={`Every one of the ${rates.length} subjects we teach sits at one of ${points.length} hourly prices, from ${won(FLOOR)} to ${won(CEILING)}. Search below, or pick a curriculum.`} ko={`총 ${rates.length}개 과목은 ${won(FLOOR)}부터 ${won(CEILING)}까지 ${points.length}가지 시간당 요금 중 하나입니다. 아래에서 검색하거나 커리큘럼을 선택하세요.`} /></p>
-          <ul class="pts" aria-label="The hourly price points we use">
+          <ul class="pts" aria-label={localeFromPath(Astro.url.pathname) === 'en' ? 'The hourly price points we use' : '시간당 요금 단계'}>
             {points.map((p) => <li class="pt" data-krw={p}>{won(p)}</li>)}
           </ul>
         </div>
@@ -149,7 +150,7 @@ const faqs = [
       <div class="faq-head reveal">
         <Eyebrow label="FAQ" labelKo="FAQ" />
         <h2 class="h2"><T en="Frequently asked questions." ko="자주 묻는 질문" /></h2>
-        <p class="body" style="margin-top:14px"><T en="For anything else, write to " ko="추가로 궁금하신 부분은 " /><a href="mailto:admissions@seonbaetutor.com">admissions@seonbaetutor.com</a><T en=" and our team will be happy to help." ko="으로 문의해 주세요. 담당자가 친절히 안내해 드립니다." /></p>
+        <p class="body" style="margin-top:14px"><T en="For anything else, please email us at admissions@seonbaetutor.com and our team will be happy to help." ko="추가로 궁금하신 부분은 admissions@seonbaetutor.com으로 연락해 주세요. 담당자가 친절히 안내해 드립니다." /></p>
       </div>
       <div class="reveal" style="margin-top:8px">
         <FAQ items={faqs} />

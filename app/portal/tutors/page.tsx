@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { serverText } from "../../../utils/i18n/server";
 import { createClient } from "../../../utils/supabase/server";
 import { PortalDateTime, PortalText } from "../PortalLocale";
 import styles from "./tutors.module.css";
@@ -7,6 +8,7 @@ export const dynamic = "force-dynamic";
 
 export default async function StudentTutorsPage() {
   const supabase = await createClient();
+  const { text: l } = await serverText();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -34,8 +36,8 @@ export default async function StudentTutorsPage() {
     const tutor = Array.isArray(session.tutors) ? session.tutors[0] : session.tutors;
     const current = tutors.get(session.tutor_registry_id) || {
       rosterNumber: tutor?.roster_number || null,
-      name: tutor?.name || "담당 튜터",
-      university: tutor?.university || "선배 검증 튜터",
+      name: tutor?.name || l("담당 튜터", "Your tutor"),
+      university: tutor?.university || l("선배 검증 튜터", "Verified Seonbae tutor"),
       photoUrl: tutor?.photo_url || null,
       exam: tutor?.exam || "",
       score: tutor?.score || "",

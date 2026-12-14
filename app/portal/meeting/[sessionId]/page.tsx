@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { serverText } from "../../../../utils/i18n/server";
 import { createClient } from "../../../../utils/supabase/server";
 import { zoomJoinUrl } from "../../../../utils/zoom/join-url";
 import ZoomMeetingRoom from "./ZoomMeetingRoom";
@@ -17,6 +18,7 @@ export default async function MeetingPage({
   if (!Number.isSafeInteger(sessionId) || sessionId < 1) notFound();
 
   const supabase = await createClient();
+  const { text: l, locale } = await serverText();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -50,19 +52,19 @@ export default async function MeetingPage({
         : "/portal";
   const roleLabel =
     profile.role === "admin"
-      ? "관리자 참관"
+      ? l("관리자 참관", "Admin observer")
       : profile.role === "tutor"
-        ? "튜터 호스트"
+        ? l("튜터 호스트", "Tutor host")
         : profile.role === "parent"
-          ? "보호자"
-          : "수강생";
+          ? l("보호자", "Parent")
+          : l("수강생", "Student");
 
   return (
     <main className={styles.page}>
       <header className={styles.topbar}>
-        <Link href={backHref}>← 일정으로 돌아가기</Link>
+        <Link href={backHref}>{l("← 일정으로 돌아가기", "← Back to schedule")}</Link>
         <span>
-          <b>선배</b>
+          <b>{l("선배", "Seonbae")}</b>
           <small>ZOOM CLASSROOM</small>
         </span>
         <em>{roleLabel}</em>
@@ -73,14 +75,14 @@ export default async function MeetingPage({
           <p>LIVE LESSON · SECURE PORTAL ACCESS</p>
           <h1>{session.title}</h1>
           <span>
-            {formatDate(session.session_date)} · {session.starts_at.slice(0, 5)}
-            {" · "}{session.duration_minutes}분
+            {formatDate(session.session_date, locale)} · {session.starts_at.slice(0, 5)}
+            {" · "}{l(`${session.duration_minutes}분`, `${session.duration_minutes} min`)}
           </span>
         </div>
         <div className={styles.lessonMeta}>
-          <span>과목</span><b>{session.subject}</b>
-          <span>담당 튜터</span><b>{tutor?.name || "선배 튜터"}</b>
-          <span>상태</span><b>{statusLabel(session.zoom_status)}</b>
+          <span>{l("과목", "Subject")}</span><b>{session.subject}</b>
+          <span>{l("담당 튜터", "Tutor")}</span><b>{tutor?.name || l("선배 튜터", "Seonbae tutor")}</b>
+          <span>{l("상태", "Status")}</span><b>{statusLabel(session.zoom_status, l)}</b>
         </div>
       </section>
 
@@ -94,8 +96,8 @@ export default async function MeetingPage({
   );
 }
 
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat("ko-KR", {
+function formatDate(value: string, locale: "ko" | "en") {
+  return new Intl.DateTimeFormat(locale === "ko" ? "ko-KR" : "en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -103,10 +105,10 @@ function formatDate(value: string) {
   }).format(new Date(`${value}T00:00:00`));
 }
 
-function statusLabel(value: string) {
-  if (value === "live") return "진행 중";
-  if (value === "ended") return "종료";
-  if (value === "cancelled") return "취소";
-  if (value === "scheduled") return "입장 준비";
-  return "Zoom 준비 중";
+function statusLabel(value: string, l: (ko: string, en: string) => string) {
+  if (value === "live") return l("진행 중", "In progress");
+  if (value === "ended") return l("종료", "Ended");
+  if (value === "cancelled") return l("취소", "Cancelled");
+  if (value === "scheduled") return l("입장 준비", "Ready to join");
+  return l("Zoom 준비 중", "Preparing Zoom");
 }

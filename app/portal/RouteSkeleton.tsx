@@ -1,3 +1,6 @@
+"use client";
+
+import { usePortalText } from "./PortalLocale";
 import styles from "./route-skeleton.module.css";
 
 // Every portal tab is a force-dynamic server page, so each one waits on its
@@ -11,14 +14,16 @@ import styles from "./route-skeleton.module.css";
 type Variant = "rows" | "cards" | "form" | "stage";
 
 export default function RouteSkeleton({
-  label,
+  ko,
+  en,
   variant = "rows",
   stats = false,
   back = false,
   rows = 4,
 }: {
-  /** Read out by screen readers while the tab loads. Korean, like the portal. */
-  label: string;
+  /** Read out by screen readers while the tab loads. */
+  ko: string;
+  en: string;
   variant?: Variant;
   /** The counter strip some tabs carry beside the title. */
   stats?: boolean;
@@ -26,8 +31,9 @@ export default function RouteSkeleton({
   back?: boolean;
   rows?: number;
 }) {
+  const { text: l } = usePortalText();
   return (
-    <main className={styles.page} aria-busy="true" aria-label={label}>
+    <main className={styles.page} aria-busy="true" aria-label={l(ko, en)}>
       <section className={styles.shell}>
         <header>
           {back && <span className={`${styles.bar} ${styles.back}`} />}

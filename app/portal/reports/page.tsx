@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { serverText } from "../../../utils/i18n/server";
 import { createClient } from "../../../utils/supabase/server";
 import { classroomStudentIds } from "../../../utils/classrooms/students";
 import ReportsContent, { type PortalReport } from "./ReportsContent";
@@ -8,6 +9,7 @@ export const dynamic = "force-dynamic";
 
 export default async function ReportsPage() {
   const supabase = await createClient();
+  const { text: l } = await serverText();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -29,7 +31,7 @@ export default async function ReportsPage() {
       .select("id,full_name,email")
       .in("id", studentIds);
     for (const student of students ?? []) {
-      studentNames.set(student.id, student.full_name || student.email || "학생");
+      studentNames.set(student.id, student.full_name || student.email || l("학생", "Student"));
     }
   }
 

@@ -159,7 +159,7 @@ const filters = [
 
   <dialog class="book" id="book-dialog" aria-labelledby="book-heading">
     <div class="book__panel">
-      <button type="button" class="book__close" data-close-book aria-label="Close">×</button>
+      <button type="button" class="book__close" data-close-book aria-label={isEnglish ? 'Close' : '닫기'}>×</button>
       <p class="book__eyebrow"><T en="Request a match" ko="매칭 요청" /></p>
       <h2 class="h3" id="book-heading"><span data-book-title></span></h2>
 
@@ -208,7 +208,7 @@ const filters = [
 
   <dialog class="vid" id="video-dialog" aria-labelledby="video-heading">
     <div class="vid__panel">
-      <button type="button" class="book__close" data-close-video aria-label="Close">×</button>
+      <button type="button" class="book__close" data-close-video aria-label={isEnglish ? 'Close' : '닫기'}>×</button>
       <h2 class="h3 vid__title" id="video-heading"><span data-video-title></span></h2>
       <div class="vid__frame" data-video-frame></div>
     </div>
@@ -1780,7 +1780,9 @@ const filters = [
         }),
       });
       const result = await response.json().catch(() => null);
-      if (!response.ok) throw new Error(result?.error || tr('That did not send.', '요청을 보내지 못했습니다.'));
+      // API messages are Korean only, so an English reader gets our own line.
+      const reason = language() === 'en' && /[가-힣]/.test(result?.error || '') ? '' : result?.error;
+      if (!response.ok) throw new Error(reason || tr('That did not send. Check the details and try again.', '요청을 보내지 못했습니다.'));
 
       bookForm.reset();
       dialog?.querySelectorAll('.book__slot').forEach((node) => node.classList.remove('is-on'));

@@ -22,9 +22,7 @@ export async function middleware(request: NextRequest) {
     return redirect;
   }
 
-  const response = await updateSession(request);
-  if (locale.remember) rememberLocale(response, locale.remember, request);
-  return response;
+  return updateSession(request);
 }
 
 // Readable by page scripts on purpose: the head scripts and the login toggle

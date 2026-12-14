@@ -8,7 +8,7 @@ import styles from "../classroom.module.css";
 // The two requests that belong to one room. They sit here rather than on the
 // 내 교실 list so that the list stays a set of doors into the rooms.
 export function JoinRequests({ requests }: { requests: Array<{ id: number; name: string; role: string }> }) {
-  const { text: l } = usePortalText();
+  const { text: l, apiText } = usePortalText();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -24,7 +24,7 @@ export function JoinRequests({ requests }: { requests: Array<{ id: number; name:
       });
       if (!response.ok) {
         const result = await response.json().catch(() => null);
-        setMessage(result?.error || l("처리하지 못했습니다.", "Could not process."));
+        setMessage(apiText(result?.error, "처리하지 못했습니다.", "Could not process."));
         return;
       }
       router.refresh();
@@ -60,7 +60,7 @@ export function JoinRequests({ requests }: { requests: Array<{ id: number; name:
 }
 
 export function EndMatchRequest({ classroomId, title, pending }: { classroomId: number; title: string; pending: boolean }) {
-  const { text: l } = usePortalText();
+  const { text: l, apiText } = usePortalText();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -82,7 +82,7 @@ export function EndMatchRequest({ classroomId, title, pending }: { classroomId: 
       });
       if (!response.ok) {
         const result = await response.json().catch(() => null);
-        setMessage(result?.error || l("처리하지 못했습니다.", "Could not process."));
+        setMessage(apiText(result?.error, "처리하지 못했습니다.", "Could not process."));
         return;
       }
       router.refresh();

@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { serverText } from "../../../utils/i18n/server";
 import { createClient } from "../../../utils/supabase/server";
 import { classroomStudentIds } from "../../../utils/classrooms/students";
 import HomeworkList, { type HomeworkItem } from "./HomeworkList";
@@ -10,6 +11,7 @@ export const dynamic = "force-dynamic";
 
 export default async function HomeworkPage() {
   const supabase = await createClient();
+  const { text: l } = await serverText();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -37,7 +39,7 @@ export default async function HomeworkPage() {
       .select("id,full_name,email")
       .in("id", studentIds);
     for (const student of students ?? []) {
-      studentNames.set(student.id, student.full_name || student.email || "학생");
+      studentNames.set(student.id, student.full_name || student.email || l("학생", "Student"));
     }
   }
 
@@ -54,7 +56,7 @@ export default async function HomeworkPage() {
     const tutor = Array.isArray(row.tutors) ? row.tutors[0] : row.tutors;
     return {
       id: row.id,
-      studentName: studentNames.get(row.student_id) || "학생",
+      studentName: studentNames.get(row.student_id) || l("학생", "Student"),
       subject: row.subject,
       title: row.title,
       instructions: row.instructions,
@@ -65,7 +67,7 @@ export default async function HomeworkPage() {
       submittedAt: row.submitted_at,
       feedback: row.feedback,
       gradedAt: row.graded_at,
-      tutorName: tutor?.name || "담당 튜터",
+      tutorName: tutor?.name || l("담당 튜터", "Your tutor"),
     };
   });
 

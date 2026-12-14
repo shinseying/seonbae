@@ -108,6 +108,12 @@ const still = Astro.url.searchParams.has('still');
             var target = pref === 'en' ? (p === '/' ? '/en' : '/en' + p) : (p.slice(3) || '/');
             location.replace(target + location.search + location.hash);
           }
+          // Back can restore this page from memory after the language changed
+          // elsewhere, without running any of the above. Reload picks the twin.
+          window.addEventListener('pageshow', function (event) {
+            var now = document.cookie.match(/(?:^|; )seonbae-lang=(ko|en)(?:;|$)/);
+            if (event.persisted && now && now[1] !== urlLang) location.reload();
+          });
         } catch (e) {}
       })();
     </script>

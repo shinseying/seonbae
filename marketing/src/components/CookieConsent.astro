@@ -1,5 +1,6 @@
 ---
 import T from './T.astro';
+import { localeFromPath } from '../i18n/locale';
 ---
 <div class="cookie-consent" data-cookie-consent hidden>
   <section class="cookie-consent__banner" aria-labelledby="cookie-consent-title" aria-live="polite">
@@ -23,7 +24,7 @@ import T from './T.astro';
         <p class="cookie-consent__eyebrow">COOKIE SETTINGS</p>
         <h2 id="cookie-settings-title"><T en="Cookie settings" ko="쿠키 설정" /></h2>
       </div>
-      <button type="submit" class="cookie-settings__close" aria-label="Close">×</button>
+      <button type="submit" class="cookie-settings__close" aria-label={localeFromPath(Astro.url.pathname) === 'en' ? 'Close' : '닫기'}>×</button>
     </div>
     <p class="cookie-settings__intro"><T en="Necessary cookies cannot be disabled because they secure your account and deliver services you request." ko="필수 쿠키는 계정 보안과 요청한 서비스를 제공하는 데 필요해 끌 수 없습니다." /></p>
     <label class="cookie-settings__row">

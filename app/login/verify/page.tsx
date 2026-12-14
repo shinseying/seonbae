@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useSeonbaeLocale } from "../../../utils/i18n/client";
+import { localizeApiMessage, useSeonbaeLocale } from "../../../utils/i18n/client";
 import styles from "./verify.module.css";
 
 export default function LoginVerificationPage() {
@@ -42,7 +42,7 @@ export default function LoginVerificationPage() {
       const response = await fetch("/api/auth/step-up", { method: "PUT" });
       const result = await response.json();
       if (!response.ok) {
-        setMessage(result.error || l("인증 코드를 보내지 못했습니다.", "We could not send the code."));
+        setMessage(localizeApiMessage(locale, result.error, "인증 코드를 보내지 못했습니다.", "We could not send the code."));
         return;
       }
       setEmail(result.email || email);
@@ -69,7 +69,7 @@ export default function LoginVerificationPage() {
       const result = await response.json();
       if (!response.ok) {
         if (result.needsChallenge) setPending(false);
-        setMessage(result.error || l("인증 코드를 다시 확인해 주세요.", "Check the verification code."));
+        setMessage(localizeApiMessage(locale, result.error, "인증 코드를 다시 확인해 주세요.", "Check the verification code."));
         return;
       }
       router.replace(result.destination || "/portal");

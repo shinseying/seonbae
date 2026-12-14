@@ -42,7 +42,7 @@ export default function TutorProfileForm({
   profile: TutorProfile;
   pending: PendingRequest;
 }) {
-  const { text: l } = usePortalText();
+  const { locale, text: l, apiText } = usePortalText();
   const [editing, setEditing] = useState(false);
   const [availability, setAvailability] = useState(profile.availability);
   const [scores, setScores] = useState(
@@ -81,7 +81,7 @@ export default function TutorProfileForm({
         }),
       });
       const result = await response.json().catch(() => null);
-      if (!response.ok) throw new Error(result?.error || l("보내지 못했습니다.", "Could not send."));
+      if (!response.ok) throw new Error(apiText(result?.error, "보내지 못했습니다.", "Could not send."));
       setTone("ok");
       setMessage(
         result?.replaced
@@ -102,7 +102,7 @@ export default function TutorProfileForm({
       <div className={styles.form}>
         {pending && (
           <p className={styles.pending}>
-            {l("검토 대기 중인 변경 요청이 있습니다", "A change request is awaiting review")} · {formatDate(pending.createdAt)}
+            {l("검토 대기 중인 변경 요청이 있습니다", "A change request is awaiting review")} · {formatDate(pending.createdAt, locale)}
           </p>
         )}
         {message && <p className={styles.message} data-tone={tone} role="status">{message}</p>}
@@ -213,6 +213,6 @@ export default function TutorProfileForm({
   );
 }
 
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat("ko-KR", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(value));
+function formatDate(value: string, locale: "ko" | "en") {
+  return new Intl.DateTimeFormat(locale === "ko" ? "ko-KR" : "en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(value));
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { PortalText } from "../PortalLocale";
 
 export default function PendingLogoutButton() {
   const router = useRouter();
@@ -13,7 +14,7 @@ export default function PendingLogoutButton() {
         router.refresh();
       }}
     >
-      로그아웃
+      <PortalText ko="로그아웃" en="Log out" />
     </button>
   );
 }

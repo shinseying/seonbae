@@ -7,6 +7,10 @@ const nextConfig = {
     : process.env.NODE_ENV === "production"
       ? ".next-build"
       : ".next",
+  // Send the title and share tags in <head> for every visitor. Streamed into the
+  // body, the first title outlives a language change and some link-preview
+  // scrapers miss it.
+  htmlLimitedBots: /.*/,
   async redirects() {
     return [
       {

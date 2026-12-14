@@ -1,3 +1,6 @@
+"use client";
+
+import { usePortalText } from "../../PortalLocale";
 import styles from "../classroom.module.css";
 
 // Opening a room runs several queries on the server before anything paints, and
@@ -9,8 +12,9 @@ import styles from "../classroom.module.css";
 // The shapes mirror the real page — back link, heading, code box, calendar,
 // lesson rows — so the layout does not jump when the data lands.
 export default function ClassroomDetailLoading() {
+  const { text: l } = usePortalText();
   return (
-    <main className={styles.page} aria-busy="true" aria-label="교실을 여는 중">
+    <main className={styles.page} aria-busy="true" aria-label={l("교실을 여는 중", "Opening the classroom")}>
       <section className={styles.shell}>
         <header className={styles.heading}>
           <span className={`${styles.skeleton} ${styles.skelBack}`} />

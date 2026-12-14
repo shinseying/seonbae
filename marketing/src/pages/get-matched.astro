@@ -147,7 +147,7 @@ const stepLabels = [
               </div>
               <div class="form-field">
                 <span class="field-label"><T en="Date and time that suit you" ko="상담 가능한 날짜와 시간" /></span>
-                <input class="form-control slot-date" id="m-date" name="preferredDate" type="date" aria-label="상담 희망 날짜" />
+                <input class="form-control slot-date" id="m-date" name="preferredDate" type="date" aria-label={isEnglish ? 'Preferred consultation date' : '상담 희망 날짜'} />
                 <p class="timezone-note" data-timezone-note hidden></p>
                 <div class="slot-grid">
                   {slots.map((slot) => (
@@ -178,7 +178,7 @@ const stepLabels = [
                 <span><T en="Back" ko="이전" /></span>
               </button>
               <button type="button" class="btn btn--primary btn--lg" id="btn-next">
-                <span data-next-label data-en="Continue" data-ko="계속하기">계속하기</span>
+                <span data-next-label data-en="Continue" data-ko="계속하기">{isEnglish ? 'Continue' : '계속하기'}</span>
                 <span class="btn__disc" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 6l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </button>
             </div>

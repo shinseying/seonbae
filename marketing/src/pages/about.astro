@@ -4,6 +4,9 @@ import PageHero from '../components/PageHero.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import T from '../components/T.astro';
 import { leadership as founders } from '../data/people';
+import { localeFromPath } from '../i18n/locale';
+
+const isEnglish = localeFromPath(Astro.url.pathname) === 'en';
 
 const principles = [
   { title: 'Know who you are learning from', titleKo: '선생님이 믿음직해야 해요', copy: 'Every tutor is verified before appearing on Seonbae. We check academic records and university qualifications before anyone is listed.', copyKo: '부모님이 안심하고 고를 수 있도록 성적부터 대학까지 모두 확인합니다.' },
@@ -52,7 +55,7 @@ const principles = [
           <figure class="story__photo">
             <img
               src="/images/founders.jpg"
-              alt="The three Seonbae founders standing together in university varsity jackets"
+              alt={isEnglish ? 'The three Seonbae founders standing together in university varsity jackets' : '대학 과잠을 입고 함께 선 선배 공동 창업자 세 명'}
               width="1800"
               height="1200"
               loading="lazy"
@@ -87,7 +90,7 @@ const principles = [
                 <p class="fnd__uni"><T en={f.university} ko={f.universityKo} /></p>
               </div>
             </div>
-            <a class="fnd__linkedin" href={f.linkedin} target="_blank" rel="noreferrer" aria-label={`Open ${f.name} on LinkedIn`}>
+            <a class="fnd__linkedin" href={f.linkedin} target="_blank" rel="noreferrer" aria-label={isEnglish ? `Open ${f.name} on LinkedIn` : `${f.hangul} LinkedIn 열기`}>
               <span>LinkedIn</span>
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 14L14 6M14 6H7M14 6V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>

@@ -1,4 +1,7 @@
+"use client";
+
 import type { CSSProperties } from "react";
+import { usePortalText } from "./PortalLocale";
 import styles from "./tutor-card.module.css";
 
 // A React reproduction of the public tutor card (tcardx) so the tutor's own
@@ -24,13 +27,13 @@ const SCHEDULE_START = 6 * 60;
 const SCHEDULE_END = 24 * 60;
 const SCHEDULE_SPAN = SCHEDULE_END - SCHEDULE_START;
 const TIMETABLE_DAYS = [
-  { key: "mon", label: "월" },
-  { key: "tue", label: "화" },
-  { key: "wed", label: "수" },
-  { key: "thu", label: "목" },
-  { key: "fri", label: "금" },
-  { key: "sat", label: "토" },
-  { key: "sun", label: "일" },
+  { key: "mon", ko: "월", en: "Mon" },
+  { key: "tue", ko: "화", en: "Tue" },
+  { key: "wed", ko: "수", en: "Wed" },
+  { key: "thu", ko: "목", en: "Thu" },
+  { key: "fri", ko: "금", en: "Fri" },
+  { key: "sat", ko: "토", en: "Sat" },
+  { key: "sun", ko: "일", en: "Sun" },
 ] as const;
 
 function initials(value: string) {
@@ -42,37 +45,38 @@ function initials(value: string) {
 }
 
 export default function TutorCard({ tutor }: { tutor: TutorCardData }) {
-  const bio = tutor.bio || tutor.bioEn || "";
+  const { locale, text: l } = usePortalText();
+  const bio = (locale === "en" ? tutor.bioEn || tutor.bio : tutor.bio || tutor.bioEn) || "";
   const scores = (tutor.subjectScores ?? []).filter((row) => row.subject.trim() && row.score.trim());
   const scoreList = scores.length
     ? scores
     : tutor.score?.trim()
-      ? [{ score: tutor.score, subject: tutor.exam || "과목 성적" }]
+      ? [{ score: tutor.score, subject: tutor.exam || l("과목 성적", "Subject result") }]
       : [];
 
   return (
     <article className={styles.card}>
-      <span className={styles.verified}>✓ 검증 완료</span>
+      <span className={styles.verified}>✓ {l("검증 완료", "Verified")}</span>
       {tutor.photoUrl ? (
-        <img className={styles.avatar} src={tutor.photoUrl} alt={`${tutor.name} 프로필 사진`} width={320} height={320} />
+        <img className={styles.avatar} src={tutor.photoUrl} alt={l(`${tutor.name} 프로필 사진`, `Portrait of ${tutor.name}`)} width={320} height={320} />
       ) : (
         <span className={`${styles.avatar} ${styles.avatarFallback}`}>{initials(tutor.name)}</span>
       )}
       <h3 className={styles.name}>{tutor.name}<small>{tutor.rosterNumber || tutor.registryId}</small></h3>
-      <p className={styles.uni}>{tutor.university || "선배 검증 튜터"}</p>
+      <p className={styles.uni}>{tutor.university || l("선배 검증 튜터", "Verified Seonbae tutor")}</p>
       <ul className={styles.scores}>
         {scoreList.map((row, index) => (
           <li key={index}><b>{row.score}</b><span>{row.subject}</span></li>
         ))}
       </ul>
       <p className={`${styles.bio} ${bio ? "" : styles.bioEmpty}`}>
-        {bio || "소개글 준비 중입니다."}
+        {bio || l("소개글 준비 중입니다.", "Introduction coming soon.")}
       </p>
       <span className={`${styles.video} ${tutor.videoUrl ? "" : styles.videoEmpty}`}>
-        ▶ {tutor.videoUrl ? "샘플 수업 보기" : "샘플 수업 준비 중"}
+        ▶ {tutor.videoUrl ? l("샘플 수업 보기", "Watch sample lesson") : l("샘플 수업 준비 중", "Sample lesson coming soon")}
       </span>
       <dl className={styles.meta}>
-        <div><dt>언어</dt><dd>{tutor.languages || "한국어, 영어"}</dd></div>
+        <div><dt>{l("언어", "Languages")}</dt><dd>{tutor.languages || l("한국어, 영어", "Korean, English")}</dd></div>
       </dl>
       <AvailabilityTimetable availability={tutor.availability} />
     </article>
@@ -80,6 +84,7 @@ export default function TutorCard({ tutor }: { tutor: TutorCardData }) {
 }
 
 function AvailabilityTimetable({ availability }: { availability?: Record<string, string[]> | null }) {
+  const { locale, text: l } = usePortalText();
   const slots = availability || {};
   const blocks = TIMETABLE_DAYS.flatMap((day, dayIndex) => {
     const ranges = Array.isArray(slots[day.key]) ? slots[day.key] : [];
@@ -96,15 +101,15 @@ function AvailabilityTimetable({ availability }: { availability?: Record<string,
   return (
     <section className={styles.availability}>
       <div className={styles.availabilityHead}>
-        <b>가능 시간</b>
-        <span>06–24시</span>
+        <b>{l("가능 시간", "Availability")}</b>
+        <span>{l("06–24시", "06:00–24:00")}</span>
       </div>
       <div className={styles.weekGrid} role="group" aria-label={blocks.length
-        ? `튜터의 주간 가능 시간표: ${blocks.map((block) => `${TIMETABLE_DAYS[block.dayIndex].label}요일 ${block.range}`).join(", ")}`
-        : "등록된 가능 시간이 없는 빈 주간 시간표"}>
+        ? `${l("튜터의 주간 가능 시간표", "Weekly availability")}: ${blocks.map((block) => `${TIMETABLE_DAYS[block.dayIndex][locale]}${l("요일", "")} ${block.range}`).join(", ")}`
+        : l("등록된 가능 시간이 없는 빈 주간 시간표", "Weekly timetable with no hours published")}>
         <div className={styles.weekHead}>
           <span aria-hidden="true" />
-          {TIMETABLE_DAYS.map((day) => <b key={day.key}>{day.label}</b>)}
+          {TIMETABLE_DAYS.map((day) => <b key={day.key}>{day[locale]}</b>)}
         </div>
         <div className={styles.weekBody}>
           <div className={styles.timeRail} aria-hidden="true">
@@ -122,9 +127,9 @@ function AvailabilityTimetable({ availability }: { availability?: Record<string,
                 tabIndex={0}
                 role="img"
                 data-tone={(block.dayIndex + block.rangeIndex) % 5}
-                data-time-label={`${TIMETABLE_DAYS[block.dayIndex].label} ${block.range}`}
-                title={`${TIMETABLE_DAYS[block.dayIndex].label} ${block.range}`}
-                aria-label={`${TIMETABLE_DAYS[block.dayIndex].label}요일 ${block.range}`}
+                data-time-label={`${TIMETABLE_DAYS[block.dayIndex][locale]} ${block.range}`}
+                title={`${TIMETABLE_DAYS[block.dayIndex][locale]} ${block.range}`}
+                aria-label={`${TIMETABLE_DAYS[block.dayIndex][locale]}${l("요일", "")} ${block.range}`}
                 style={{
                   "--day-index": block.dayIndex,
                   "--slot-top": ((block.start - SCHEDULE_START) / SCHEDULE_SPAN) * 100,

@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getTutorContractHash } from "../../../../utils/contracts/hash";
 import { TUTOR_CONTRACT_VERSION } from "../../../../utils/contracts/tutor-contract";
 import { createAdminClient } from "../../../../utils/supabase/admin";
+import { serverText } from "../../../../utils/i18n/server";
 import { createClient } from "../../../../utils/supabase/server";
 import {
   ensureTutorApplicationRecord,
@@ -51,7 +52,7 @@ export default async function TutorContractPage() {
   } catch (error) {
     const message = error instanceof TutorApplicationLinkError
       ? error.message
-      : "계약 연결 정보를 복구하지 못했습니다.";
+      : "";
     return <ContractLinkRecovery message={message} />;
   }
 
@@ -100,17 +101,19 @@ export default async function TutorContractPage() {
   );
 }
 
-function ContractLinkRecovery({ message }: { message: string }) {
+async function ContractLinkRecovery({ message }: { message: string }) {
+  const { text: l } = await serverText();
   return (
     <main className={styles.page}>
       <section className={styles.document}>
         <div className={styles.documentHeading}>
           <p>ACCOUNT LINK RECOVERY</p>
-          <h2>계약 연결 정보를 확인하고 있습니다.</h2>
+          <h2>{l("계약 연결 정보를 확인하고 있습니다.", "We are checking your contract record.")}</h2>
           <span>
-            {message}<br />페이지를 반복해서 이동하지 않아도 됩니다. 선배 팀이 계정 기록을 확인한 뒤 안내드리겠습니다.
+            {l(message || "계약 연결 정보를 복구하지 못했습니다.", "Your account and application records need a check by our team.")}<br />
+            {l("페이지를 반복해서 이동하지 않아도 됩니다. 선배 팀이 계정 기록을 확인한 뒤 안내드리겠습니다.", "You do not need to reload this page. Our team will check your record and contact you.")}
           </span>
-          <a href="mailto:admissions@seonbaetutor.com">admissions@seonbaetutor.com</a>
+          <span>{l("admissions@seonbaetutor.com으로 연락해 주세요.", "Please email us at admissions@seonbaetutor.com.")}</span>
         </div>
       </section>
     </main>

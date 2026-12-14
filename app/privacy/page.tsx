@@ -49,7 +49,7 @@ export default function PrivacyPage() {
         <article className={styles.document}>
           <p className={styles.notice}>
             시행일: 2026년 9월 7일 · 처리자: 선배(Seonbae) · 문의:{" "}
-            <a href="mailto:admissions@seonbaetutor.com">admissions@seonbaetutor.com</a>
+            admissions@seonbaetutor.com으로 연락해 주세요.
           </p>
 
           <section id="purpose">
@@ -202,7 +202,7 @@ export default function PrivacyPage() {
             <h2>10. 개인정보 보호 담당 및 권리구제</h2>
             <p>
               개인정보 보호 담당부서: 선배 운영팀<br />
-              이메일: <a href="mailto:admissions@seonbaetutor.com">admissions@seonbaetutor.com</a>
+              이메일: admissions@seonbaetutor.com으로 연락해 주세요.
             </p>
             <p>
               개인정보 침해에 대한 상담이나 신고가 필요한 경우 개인정보침해신고센터
@@ -234,7 +234,7 @@ function LegalHeader() {
         <img src="/logo.png" alt="" width="40" height="40" />
         <strong>선배</strong><span>SEONBAE · EST. 2026</span>
       </Link>
-      <nav><Link href="/terms">이용약관</Link><Link href="/en/privacy?lang=en">EN</Link><Link href="/">홈으로 ↗</Link></nav>
+      <nav><Link href="/terms">이용약관</Link><a href="/en/privacy?lang=en">EN</a><Link href="/">홈으로 ↗</Link></nav>
     </header>
   );
 }

@@ -48,8 +48,8 @@ export default function EnglishPrivacyPage() {
 
         <article className={styles.document}>
           <p className={styles.notice}>
-            Effective September 7, 2026 · Controller: Seonbae · Contact: {" "}
-            <a href="mailto:admissions@seonbaetutor.com">admissions@seonbaetutor.com</a>
+            Effective September 7, 2026 · Controller: Seonbae · Contact:{" "}
+            please email us at admissions@seonbaetutor.com.
           </p>
 
           <section id="purpose">
@@ -199,7 +199,7 @@ export default function EnglishPrivacyPage() {
             <h2>10. Privacy contact and remedies</h2>
             <p>
               Privacy team: Seonbae Operations<br />
-              Email: <a href="mailto:admissions@seonbaetutor.com">admissions@seonbaetutor.com</a>
+              Email: please contact us at admissions@seonbaetutor.com.
             </p>
             <p>
               For privacy complaints in Korea, you may also contact the Personal
@@ -230,7 +230,7 @@ function LegalHeader() {
         <img src="/logo.png" alt="" width="40" height="40" />
         <strong>Seonbae</strong><span>EST. 2026</span>
       </Link>
-      <nav><Link href="/en/terms">Terms</Link><Link href="/privacy?lang=ko">KO</Link><Link href="/en/">Home ↗</Link></nav>
+      <nav><Link href="/en/terms">Terms</Link><a href="/privacy?lang=ko">KO</a><Link href="/en/">Home ↗</Link></nav>
     </header>
   );
 }

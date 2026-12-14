@@ -54,7 +54,7 @@ export default function BillingClient({
 
 function BillingGate({ methods }: { methods: { email: boolean; phone: boolean } }) {
   const router = useRouter();
-  const { text: l } = usePortalText();
+  const { text: l, apiText } = usePortalText();
   const initialMethod: Method = methods.phone ? "phone" : "email";
   const [method, setMethod] = useState<Method>(initialMethod);
   const [challenge, setChallenge] = useState("");
@@ -75,7 +75,7 @@ function BillingGate({ methods }: { methods: { email: boolean; phone: boolean } 
       });
       const result = await response.json();
       if (!response.ok) {
-        setMessage(result.error || l("인증 요청을 보내지 못했습니다.", "The verification request could not be sent."));
+        setMessage(apiText(result.error, "인증 요청을 보내지 못했습니다.", "The verification request could not be sent."));
         return;
       }
       setChallenge(result.challenge);
@@ -110,7 +110,7 @@ function BillingGate({ methods }: { methods: { email: boolean; phone: boolean } 
       });
       const result = await response.json();
       if (!response.ok) {
-        setMessage(result.error || l("인증번호를 확인하지 못했습니다.", "The verification code could not be confirmed."));
+        setMessage(apiText(result.error, "인증번호를 확인하지 못했습니다.", "The verification code could not be confirmed."));
         return;
       }
       router.refresh();
@@ -211,7 +211,7 @@ function BillingLedger({
   paidMonths: PaidMonth[];
   paymentResult: PaymentResult | null;
 }) {
-  const { locale, text: l } = usePortalText();
+  const { locale, text: l, apiText } = usePortalText();
   const currentMonth = new Date().toISOString().slice(0, 7);
   const months = useMemo(() => {
     const values = new Set(items.map((item) => item.date.slice(0, 7)));
@@ -245,7 +245,7 @@ function BillingLedger({
       });
       const result = await response.json();
       if (!response.ok) {
-        setPaymentError(result.error || l("결제를 시작하지 못했습니다.", "The payment could not be started."));
+        setPaymentError(apiText(result.error, "결제를 시작하지 못했습니다.", "The payment could not be started."));
         return;
       }
       await loadInipaySdk();

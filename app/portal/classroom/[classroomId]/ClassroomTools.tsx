@@ -26,7 +26,7 @@ export default function ClassroomTools({
   }>;
 }) {
   const router = useRouter();
-  const { locale, text: l } = usePortalText();
+  const { locale, text: l, apiText } = usePortalText();
   const [busy, setBusy] = useState<"lesson" | "homework" | "feedback" | null>(null);
   const [message, setMessage] = useState("");
   const [tone, setTone] = useState<"ok" | "error">("ok");
@@ -43,9 +43,9 @@ export default function ClassroomTools({
   if (!studentId) {
     return (
       <section className={styles.block}>
-        <h3>튜터 도구</h3>
+        <h3>{l("튜터 도구", "Tutor tools")}</h3>
         <p className={styles.blockEmpty}>
-          학생이 배정되면 이 교실에서 수업을 열고 숙제를 낼 수 있습니다.
+          {l("학생이 배정되면 이 교실에서 수업을 열고 숙제를 낼 수 있습니다.", "Once a student is matched, you can open lessons and set homework here.")}
         </p>
       </section>
     );
@@ -76,9 +76,9 @@ export default function ClassroomTools({
         }),
       });
       const result = await response.json().catch(() => null);
-      report(response.ok, response.ok ? "Zoom 수업을 열었습니다." : result?.error || "수업을 열지 못했습니다.");
+      report(response.ok, response.ok ? l("Zoom 수업을 열었습니다.", "Zoom lesson opened.") : apiText(result?.error, "수업을 열지 못했습니다.", "The lesson could not be opened. Check the details and try again."));
     } catch {
-      report(false, "네트워크를 확인해 주세요.");
+      report(false, l("네트워크를 확인해 주세요.", "Check your connection."));
     } finally {
       setBusy(null);
     }
@@ -94,10 +94,10 @@ export default function ClassroomTools({
     try {
       const response = await fetch("/api/homework", { method: "POST", body: form });
       const result = await response.json().catch(() => null);
-      report(response.ok, response.ok ? "숙제를 등록했습니다." : result?.error || "숙제를 등록하지 못했습니다.");
+      report(response.ok, response.ok ? l("숙제를 등록했습니다.", "Homework assigned.") : apiText(result?.error, "숙제를 등록하지 못했습니다.", "The homework could not be assigned. Check the details and try again."));
       if (response.ok) event.currentTarget.reset();
     } catch {
-      report(false, "네트워크를 확인해 주세요.");
+      report(false, l("네트워크를 확인해 주세요.", "Check your connection."));
     } finally {
       setBusy(null);
     }
@@ -128,7 +128,7 @@ export default function ClassroomTools({
           ? returnMode === "revision"
             ? l("수정을 요청했습니다.", "Returned for revision.")
             : l("피드백과 함께 과제를 반환했습니다.", "Returned with feedback.")
-          : result?.error || l("피드백을 남기지 못했습니다.", "Could not save feedback."),
+          : apiText(result?.error, "피드백을 남기지 못했습니다.", "Could not save feedback."),
       );
     } catch {
       report(false, l("네트워크를 확인해 주세요.", "Check your connection."));
@@ -139,35 +139,35 @@ export default function ClassroomTools({
 
   return (
     <section className={styles.block}>
-      <h3>튜터 도구</h3>
+      <h3>{l("튜터 도구", "Tutor tools")}</h3>
       {message && <p className={styles.toolMessage} data-tone={tone} role="status">{message}</p>}
 
       <form className={styles.toolForm} onSubmit={startLesson}>
-        <b>Zoom 수업 열기</b>
-        <label><span>날짜</span><input type="date" name="sessionDate" required /></label>
-        <label><span>시작 시각</span><input type="time" name="startsAt" step={900} required /></label>
+        <b>{l("Zoom 수업 열기", "Open a Zoom lesson")}</b>
+        <label><span>{l("날짜", "Date")}</span><input type="date" name="sessionDate" required /></label>
+        <label><span>{l("시작 시각", "Start time")}</span><input type="time" name="startsAt" step={900} required /></label>
         <label>
-          <span>수업 시간</span>
+          <span>{l("수업 시간", "Length")}</span>
           <select name="durationMinutes" defaultValue="60">
-            {[30, 45, 60, 90, 120].map((n) => <option value={n} key={n}>{n}분</option>)}
+            {[30, 45, 60, 90, 120].map((n) => <option value={n} key={n}>{l(`${n}분`, `${n} min`)}</option>)}
           </select>
         </label>
-        <label><span>과목</span><input name="subject" required maxLength={100} /></label>
-        <label><span>수업 제목</span><input name="title" required maxLength={160} /></label>
+        <label><span>{l("과목", "Subject")}</span><input name="subject" required maxLength={100} /></label>
+        <label><span>{l("수업 제목", "Lesson title")}</span><input name="title" required maxLength={160} /></label>
         <button type="submit" disabled={busy !== null}>
-          {busy === "lesson" ? <Spinner label="여는 중" /> : "수업 열기"}
+          {busy === "lesson" ? <Spinner label={l("여는 중", "Opening")} /> : l("수업 열기", "Open lesson")}
         </button>
       </form>
 
       <form className={styles.toolForm} onSubmit={assignHomework}>
-        <b>숙제 내기</b>
-        <label><span>과목</span><input name="subject" required maxLength={100} /></label>
-        <label><span>제목</span><input name="title" required maxLength={160} /></label>
-        <label><span>마감일</span><input type="date" name="dueDate" required /></label>
-        <label className={styles.toolWide}><span>안내</span><textarea name="instructions" rows={3} maxLength={2000} required /></label>
-        <label className={styles.toolWide}><span>첨부 파일</span><input type="file" name="attachment" /></label>
+        <b>{l("숙제 내기", "Set homework")}</b>
+        <label><span>{l("과목", "Subject")}</span><input name="subject" required maxLength={100} /></label>
+        <label><span>{l("제목", "Title")}</span><input name="title" required maxLength={160} /></label>
+        <label><span>{l("마감일", "Due date")}</span><input type="date" name="dueDate" required /></label>
+        <label className={styles.toolWide}><span>{l("안내", "Instructions")}</span><textarea name="instructions" rows={3} maxLength={2000} required /></label>
+        <label className={styles.toolWide}><span>{l("첨부 파일", "Attachment")}</span><input type="file" name="attachment" /></label>
         <button type="submit" disabled={busy !== null}>
-          {busy === "homework" ? <Spinner label="등록 중" /> : "숙제 등록"}
+          {busy === "homework" ? <Spinner label={l("등록 중", "Saving")} /> : l("숙제 등록", "Assign homework")}
         </button>
       </form>
 

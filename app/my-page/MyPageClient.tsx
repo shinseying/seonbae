@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { usePortalText } from "../portal/PortalLocale";
 import styles from "./my-page.module.css";
 
 export type MyPageProfile = {
@@ -19,6 +20,8 @@ export type MyPageProfile = {
 
 export default function MyPageClient({ profile }: { profile: MyPageProfile }) {
   const router = useRouter();
+  const { locale, text: l, apiText } = usePortalText();
+  const deleteWord = l("회원탈퇴", "DELETE");
   const [darkMode, setDarkMode] = useState(false);
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
@@ -58,7 +61,7 @@ export default function MyPageClient({ profile }: { profile: MyPageProfile }) {
     event.preventDefault();
     if (
       !window.confirm(
-        "계정을 삭제하면 포털 정보와 수업 기록을 더 이상 확인할 수 없습니다. 계속하시겠습니까?",
+        l("계정을 삭제하면 포털 정보와 수업 기록을 더 이상 확인할 수 없습니다. 계속하시겠습니까?", "If you delete your account, you will lose access to your portal and lesson records. Continue?"),
       )
     ) {
       return;
@@ -72,19 +75,20 @@ export default function MyPageClient({ profile }: { profile: MyPageProfile }) {
         method: "DELETE",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password, confirmation }),
+        // The API checks the Korean word whichever language was typed.
+        body: JSON.stringify({ password, confirmation: confirmation === deleteWord ? "회원탈퇴" : confirmation }),
       });
       const result = await response.json();
 
       if (!response.ok) {
-        setMessage(result.error || "계정을 삭제하지 못했습니다.");
+        setMessage(apiText(result.error, "계정을 삭제하지 못했습니다.", "Your account could not be deleted. Check your current password and try again."));
         return;
       }
 
       router.replace(result.destination || "/");
       router.refresh();
     } catch {
-      setMessage("요청을 처리하지 못했습니다. 네트워크 연결을 확인해 주세요.");
+      setMessage(l("요청을 처리하지 못했습니다. 네트워크 연결을 확인해 주세요.", "We could not process your request. Check your connection."));
     } finally {
       setBusy(false);
     }
@@ -101,9 +105,9 @@ export default function MyPageClient({ profile }: { profile: MyPageProfile }) {
           </span>
         </Link>
         <nav>
-          <Link href={portalDestination(profile.role)}>{profile.role === "admin" ? "관리자 콘솔" : "포털"}</Link>
+          <Link href={portalDestination(profile.role)}>{profile.role === "admin" ? l("관리자 콘솔", "Admin console") : l("포털", "Portal")}</Link>
           <button type="button" onClick={signOut} disabled={busy}>
-            로그아웃
+            {l("로그아웃", "Log out")}
           </button>
         </nav>
       </header>
@@ -113,17 +117,17 @@ export default function MyPageClient({ profile }: { profile: MyPageProfile }) {
           <div className={styles.identity}>
             <span className={styles.avatar}>{initials(profile.name)}</span>
             <div>
-              <small>로그인 계정</small>
+              <small>{l("로그인 계정", "Signed in as")}</small>
               <strong>{profile.name}</strong>
               <p>{profile.email}</p>
             </div>
           </div>
-          <nav aria-label="마이페이지 메뉴">
-            <a href="#info">내 정보</a>
-            <a href="#policies">정책</a>
-            <a href="#settings">설정</a>
+          <nav aria-label={l("마이페이지 메뉴", "My page menu")}>
+            <a href="#info">{l("내 정보", "Profile")}</a>
+            <a href="#policies">{l("정책", "Policies")}</a>
+            <a href="#settings">{l("설정", "Settings")}</a>
             <button type="button" onClick={signOut} disabled={busy}>
-              로그아웃
+              {l("로그아웃", "Log out")}
             </button>
           </nav>
         </aside>
@@ -131,8 +135,8 @@ export default function MyPageClient({ profile }: { profile: MyPageProfile }) {
         <div className={styles.content}>
           <header className={styles.intro}>
             <p>SEONBAE ACCOUNT</p>
-            <h1>마이페이지</h1>
-            <span>계정 정보와 서비스 설정을 한곳에서 관리하세요.</span>
+            <h1>{l("마이페이지", "My page")}</h1>
+            <span>{l("계정 정보와 서비스 설정을 한곳에서 관리하세요.", "Manage your account details and settings in one place.")}</span>
           </header>
 
           <section className={styles.section} id="info">
@@ -140,29 +144,29 @@ export default function MyPageClient({ profile }: { profile: MyPageProfile }) {
               <span>01</span>
               <div>
                 <p>PROFILE</p>
-                <h2>내 정보</h2>
+                <h2>{l("내 정보", "Profile")}</h2>
               </div>
             </div>
             <dl className={styles.infoGrid}>
               <div>
-                <dt>이름</dt>
+                <dt>{l("이름", "Name")}</dt>
                 <dd>{profile.name}</dd>
               </div>
               <div>
-                <dt>이메일</dt>
+                <dt>{l("이메일", "Email")}</dt>
                 <dd>{profile.email}</dd>
               </div>
               <div>
-                <dt>휴대전화번호</dt>
-                <dd>{formatPhone(profile.phone)}</dd>
+                <dt>{l("휴대전화번호", "Mobile number")}</dt>
+                <dd>{formatPhone(profile.phone) || l("등록되지 않음", "Not registered")}</dd>
               </div>
               <div>
-                <dt>계정 유형</dt>
-                <dd>{roleLabel(profile.role)}</dd>
+                <dt>{l("계정 유형", "Account type")}</dt>
+                <dd>{roleLabel(profile.role, l)}</dd>
               </div>
               <div>
-                <dt>가입일</dt>
-                <dd>{formatDate(profile.createdAt)}</dd>
+                <dt>{l("가입일", "Joined")}</dt>
+                <dd>{formatDate(profile.createdAt, locale)}</dd>
               </div>
             </dl>
           </section>
@@ -172,31 +176,31 @@ export default function MyPageClient({ profile }: { profile: MyPageProfile }) {
               <span>02</span>
               <div>
                 <p>POLICIES</p>
-                <h2>정책</h2>
+                <h2>{l("정책", "Policies")}</h2>
               </div>
             </div>
             <div className={styles.policyGrid}>
               <Link href="/privacy">
                 <div>
-                  <b>개인정보 처리방침</b>
+                  <b>{l("개인정보 처리방침", "Privacy Policy")}</b>
                   <small>
                     {profile.privacyConsentedAt
-                      ? `${formatDate(profile.privacyConsentedAt)} 동의`
-                      : "전문 확인"}
+                      ? l(`${formatDate(profile.privacyConsentedAt, locale)} 동의`, `Agreed ${formatDate(profile.privacyConsentedAt, locale)}`)
+                      : l("전문 확인", "Read in full")}
                   </small>
                 </div>
-                <span>{profile.privacyVersion || "보기"} ↗</span>
+                <span>{profile.privacyVersion || l("보기", "View")} ↗</span>
               </Link>
               <Link href="/terms">
                 <div>
-                  <b>이용약관</b>
+                  <b>{l("이용약관", "Terms of Service")}</b>
                   <small>
                     {profile.termsAgreedAt
-                      ? `${formatDate(profile.termsAgreedAt)} 동의`
-                      : "전문 확인"}
+                      ? l(`${formatDate(profile.termsAgreedAt, locale)} 동의`, `Agreed ${formatDate(profile.termsAgreedAt, locale)}`)
+                      : l("전문 확인", "Read in full")}
                   </small>
                 </div>
-                <span>{profile.termsVersion || "보기"} ↗</span>
+                <span>{profile.termsVersion || l("보기", "View")} ↗</span>
               </Link>
             </div>
           </section>
@@ -206,13 +210,13 @@ export default function MyPageClient({ profile }: { profile: MyPageProfile }) {
               <span>03</span>
               <div>
                 <p>SETTINGS</p>
-                <h2>설정</h2>
+                <h2>{l("설정", "Settings")}</h2>
               </div>
             </div>
             <div className={styles.settingRow}>
               <div>
-                <b>다크 모드</b>
-                <p>이 기기에서 선배 화면을 어두운 색상으로 표시합니다.</p>
+                <b>{l("다크 모드", "Dark mode")}</b>
+                <p>{l("이 기기에서 선배 화면을 어두운 색상으로 표시합니다.", "Show Seonbae in dark colours on this device.")}</p>
               </div>
               <button
                 type="button"
@@ -222,23 +226,21 @@ export default function MyPageClient({ profile }: { profile: MyPageProfile }) {
                 onClick={() => updateTheme(!darkMode)}
               >
                 <span />
-                <em>{darkMode ? "켜짐" : "꺼짐"}</em>
+                <em>{darkMode ? l("켜짐", "On") : l("꺼짐", "Off")}</em>
               </button>
             </div>
 
             <div className={styles.danger}>
               <div>
                 <p>DANGER ZONE</p>
-                <h3>계정 삭제</h3>
+                <h3>{l("계정 삭제", "Delete account")}</h3>
                 {profile.role === "admin" ? (
                   <span>
-                    서비스 운영을 보호하기 위해 관리자 계정은 마이페이지에서 삭제할 수
-                    없습니다.
+                    {l("서비스 운영을 보호하기 위해 관리자 계정은 마이페이지에서 삭제할 수 없습니다.", "Admin accounts cannot be deleted here, to protect the service.")}
                   </span>
                 ) : (
                   <span>
-                    계정과 연결된 프로필·포털 기록이 삭제됩니다. 법령상 보존 의무가
-                    있는 정보와 제한된 기간의 백업은 예외일 수 있습니다.
+                    {l("계정과 연결된 프로필·포털 기록이 삭제됩니다. 법령상 보존 의무가 있는 정보와 제한된 기간의 백업은 예외일 수 있습니다.", "This deletes your profile and portal records. Information we must keep by law and short-term backups may be exceptions.")}
                   </span>
                 )}
               </div>
@@ -246,7 +248,7 @@ export default function MyPageClient({ profile }: { profile: MyPageProfile }) {
               {profile.role !== "admin" && (
                 <form onSubmit={deleteAccount}>
                   <label>
-                    <span>현재 비밀번호</span>
+                    <span>{l("현재 비밀번호", "Current password")}</span>
                     <input
                       type="password"
                       value={password}
@@ -256,7 +258,7 @@ export default function MyPageClient({ profile }: { profile: MyPageProfile }) {
                     />
                   </label>
                   <label>
-                    <span>확인을 위해 ‘회원탈퇴’를 입력하세요</span>
+                    <span>{l("확인을 위해 ‘회원탈퇴’를 입력하세요", "Type DELETE to confirm")}</span>
                     <input
                       type="text"
                       value={confirmation}
@@ -273,9 +275,9 @@ export default function MyPageClient({ profile }: { profile: MyPageProfile }) {
                   <button
                     className={styles.deleteButton}
                     type="submit"
-                    disabled={busy || !password || confirmation !== "회원탈퇴"}
+                    disabled={busy || !password || confirmation !== deleteWord}
                   >
-                    {busy ? "처리 중..." : "계정 영구 삭제"}
+                    {busy ? l("처리 중...", "Working...") : l("계정 영구 삭제", "Delete account permanently")}
                   </button>
                 </form>
               )}
@@ -305,16 +307,16 @@ function portalDestination(role: MyPageProfile["role"]) {
   return "/portal";
 }
 
-function roleLabel(role: MyPageProfile["role"]) {
-  if (role === "admin") return "관리자";
-  if (role === "tutor") return "튜터";
-  if (role === "parent") return "보호자";
-  return "학생";
+function roleLabel(role: MyPageProfile["role"], l: (ko: string, en: string) => string) {
+  if (role === "admin") return l("관리자", "Admin");
+  if (role === "tutor") return l("튜터", "Tutor");
+  if (role === "parent") return l("보호자", "Parent");
+  return l("학생", "Student");
 }
 
-function formatDate(value: string | null) {
-  if (!value) return "기록 없음";
-  return new Intl.DateTimeFormat("ko-KR", {
+function formatDate(value: string | null, locale: "ko" | "en") {
+  if (!value) return locale === "ko" ? "기록 없음" : "No record";
+  return new Intl.DateTimeFormat(locale === "ko" ? "ko-KR" : "en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -322,7 +324,7 @@ function formatDate(value: string | null) {
 }
 
 function formatPhone(value: string | null) {
-  if (!value) return "등록되지 않음";
+  if (!value) return "";
   if (value.startsWith("+8210") && value.length === 13) {
     return `0${value.slice(3)}`;
   }

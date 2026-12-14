@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { serverText } from "../../../../utils/i18n/server";
 import { createAdminClient } from "../../../../utils/supabase/admin";
 import { createClient } from "../../../../utils/supabase/server";
 import { zoomJoinUrl } from "../../../../utils/zoom/join-url";
@@ -26,6 +27,7 @@ export default async function ClassroomDetailPage({
   if (!Number.isSafeInteger(classroomId) || classroomId < 1) notFound();
 
   const supabase = await createClient();
+  const { text: l, locale } = await serverText();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -95,7 +97,7 @@ export default async function ClassroomDetailPage({
     : { data: [] as Array<{ id: string; full_name: string | null; email: string }> };
   const memberName = (userId: string) => {
     const person = (memberProfiles ?? []).find((item) => item.id === userId);
-    return person?.full_name || person?.email || "회원";
+    return person?.full_name || person?.email || l("회원", "Member");
   };
   const members = (memberRows ?? [])
     .filter((row) => row.status === "approved")
@@ -128,27 +130,29 @@ export default async function ClassroomDetailPage({
       : Promise.resolve({ data: [] as any[] }),
   ]);
 
-  const title = room.title || `${student?.full_name || "빈 자리"} · ${tutor?.name || room.tutor_registry_id}`;
+  const title = room.title || `${student?.full_name || l("빈 자리", "Open seat")} · ${tutor?.name || room.tutor_registry_id}`;
 
   return (
     <main className={styles.page}>
       <section className={styles.shell}>
         <header className={styles.heading}>
-          <Link className={styles.backLink} href="/portal/classroom">← 내 교실</Link>
+          <Link className={styles.backLink} href="/portal/classroom">{l("← 내 교실", "← My classrooms")}</Link>
           <p>CLASSROOM</p>
           <h1>{title}</h1>
           <span>
-            학생 {student?.full_name || "배정 전"} · 튜터 {tutor?.name || room.tutor_registry_id}
+            {l("학생", "Student")} {student?.full_name || l("배정 전", "Not matched yet")} · {l("튜터", "Tutor")} {tutor?.name || room.tutor_registry_id}
           </span>
         </header>
 
         {ended && (
           <div className={styles.archiveBox}>
             <p>
-              {archiveDay(room.ended_at)}에 매칭이 종료된 교실입니다. 수업, 숙제와 피드백은{" "}
-              {archiveDay(room.purge_after)}까지 보관되며 그 뒤 삭제됩니다.
+              {l(
+                `${archiveDay(room.ended_at, locale)}에 매칭이 종료된 교실입니다. 수업, 숙제와 피드백은 ${archiveDay(room.purge_after, locale)}까지 보관되며 그 뒤 삭제됩니다.`,
+                `This match ended on ${archiveDay(room.ended_at, locale)}. Lessons, homework, and feedback are kept until ${archiveDay(room.purge_after, locale)} and then deleted.`,
+              )}
             </p>
-            <a href={`/api/classroom/archive?classroomId=${room.id}`} download>기록 전체 내려받기 (ZIP)</a>
+            <a href={`/api/classroom/archive?classroomId=${room.id}`} download>{l("기록 전체 내려받기 (ZIP)", "Download all records (ZIP)")}</a>
           </div>
         )}
 
@@ -156,9 +160,9 @@ export default async function ClassroomDetailPage({
 
         {!ended && (isTutor || isStudent) && (
           <div className={styles.codeBox}>
-            <div><small>교실 ID</small><b>{room.join_code}</b></div>
-            <div><small>비밀번호</small><b>{room.join_password}</b></div>
-            <p>보호자에게 전달하면 이 교실에 참여를 요청할 수 있습니다.</p>
+            <div><small>{l("교실 ID", "Classroom ID")}</small><b>{room.join_code}</b></div>
+            <div><small>{l("비밀번호", "Password")}</small><b>{room.join_password}</b></div>
+            <p>{l("보호자에게 전달하면 이 교실에 참여를 요청할 수 있습니다.", "Share these with a parent so they can ask to join this classroom.")}</p>
           </div>
         )}
 
@@ -193,7 +197,7 @@ export default async function ClassroomDetailPage({
         />
 
         <section className={styles.block}>
-          <h3>Zoom 수업</h3>
+          <h3>{l("Zoom 수업", "Zoom lessons")}</h3>
           {(lessons ?? []).length ? (lessons ?? []).map((lesson) => {
             const joinUrl = zoomJoinUrl(lesson.zoom_join_url, lesson.zoom_meeting_number);
             const joinable = !ended && joinUrl && lesson.zoom_status !== "cancelled" && lesson.zoom_status !== "ended";
@@ -203,45 +207,45 @@ export default async function ClassroomDetailPage({
                   <b>{lesson.title}</b>
                   <small>
                     {lesson.session_date} {lesson.starts_at?.slice(0, 5)} · {lesson.subject}
-                    {lesson.duration_minutes ? ` · ${lesson.duration_minutes}분` : ""}
+                    {lesson.duration_minutes ? l(` · ${lesson.duration_minutes}분`, ` · ${lesson.duration_minutes} min`) : ""}
                   </small>
                 </div>
                 {joinable
-                  ? <a href={joinUrl ?? undefined} target="_blank" rel="noreferrer">Zoom 입장 ↗</a>
+                  ? <a href={joinUrl ?? undefined} target="_blank" rel="noreferrer">{l("Zoom 입장", "Join Zoom")} ↗</a>
                   : lesson.recording_url
-                    ? <a href={lesson.recording_url} target="_blank" rel="noreferrer">녹화본 보기 ↗</a>
-                    : <span data-status={lesson.zoom_status}>{lesson.zoom_status === "ended" ? "녹화 준비 중" : lesson.zoom_status === "cancelled" ? "취소됨" : "예정"}</span>}
+                    ? <a href={lesson.recording_url} target="_blank" rel="noreferrer">{l("녹화본 보기", "Watch recording")} ↗</a>
+                    : <span data-status={lesson.zoom_status}>{lesson.zoom_status === "ended" ? l("녹화 준비 중", "Recording on the way") : lesson.zoom_status === "cancelled" ? l("취소됨", "Cancelled") : l("예정", "Scheduled")}</span>}
                 {lesson.notes && <p className={styles.feedback}>{lesson.notes}</p>}
               </article>
             );
-          }) : <p className={styles.blockEmpty}>등록된 수업이 없습니다.</p>}
+          }) : <p className={styles.blockEmpty}>{l("등록된 수업이 없습니다.", "No lessons yet.")}</p>}
         </section>
 
         <section className={styles.block}>
-          <h3>숙제와 피드백</h3>
+          <h3>{l("숙제와 피드백", "Homework and feedback")}</h3>
           {(homework ?? []).length ? (homework ?? []).map((item) => (
             <article key={item.id} className={styles.item}>
               <div>
                 <b>{item.title}</b>
-                <small>{item.due_date ? `마감 ${item.due_date}` : "마감 없음"}</small>
+                <small>{item.due_date ? l(`마감 ${item.due_date}`, `Due ${item.due_date}`) : l("마감 없음", "No due date")}</small>
               </div>
               <span data-status={item.status}>
-                {item.status === "graded" ? "반환 완료" : item.status === "submitted" ? "제출 완료" : item.status === "needs_revision" ? "수정 필요" : "진행 중"}
+                {item.status === "graded" ? l("반환 완료", "Returned") : item.status === "submitted" ? l("제출 완료", "Turned in") : item.status === "needs_revision" ? l("수정 필요", "Needs revision") : l("진행 중", "Assigned")}
               </span>
               {item.instructions && <p className={styles.feedback}>{item.instructions}</p>}
               {item.feedback && <p className={styles.feedback}>{item.feedback}</p>}
             </article>
-          )) : <p className={styles.blockEmpty}>등록된 숙제가 없습니다.</p>}
+          )) : <p className={styles.blockEmpty}>{l("등록된 숙제가 없습니다.", "No homework yet.")}</p>}
         </section>
 
         <section className={styles.block}>
-          <h3>참여 중인 보호자</h3>
+          <h3>{l("참여 중인 보호자", "Parents in this classroom")}</h3>
           {members.filter((member) => member.role === "parent").length ? (
             <p className={styles.blockEmpty}>
               {members.filter((member) => member.role === "parent").map((member) => member.name).join(", ")}
             </p>
           ) : (
-            <p className={styles.blockEmpty}>아직 참여 중인 보호자가 없습니다.</p>
+            <p className={styles.blockEmpty}>{l("아직 참여 중인 보호자가 없습니다.", "No parents have joined yet.")}</p>
           )}
         </section>
 
@@ -253,7 +257,7 @@ export default async function ClassroomDetailPage({
   );
 }
 
-function archiveDay(value: string | null) {
+function archiveDay(value: string | null, locale: "ko" | "en") {
   if (!value) return "";
-  return new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric" }).format(new Date(value));
+  return new Intl.DateTimeFormat(locale === "ko" ? "ko-KR" : "en-US", { timeZone: "Asia/Seoul", month: "long", day: "numeric" }).format(new Date(value));
 }

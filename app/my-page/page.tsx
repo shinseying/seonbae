@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { serverText } from "../../utils/i18n/server";
 import { createClient } from "../../utils/supabase/server";
 import MyPageClient, { type MyPageProfile } from "./MyPageClient";
 
@@ -6,6 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function MyPage() {
   const supabase = await createClient();
+  const { text: l } = await serverText();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -25,7 +27,7 @@ export default async function MyPage() {
       profile?.full_name ||
       user.user_metadata?.full_name ||
       user.email?.split("@")[0] ||
-      "사용자",
+      l("사용자", "Member"),
     email: profile?.email || user.email || "",
     phone: profile?.phone || null,
     role:

@@ -42,8 +42,9 @@ test("?lang= is stored, wins over the cookie, and is stripped", () => {
   assert.deepEqual(get("/en/tutors", "?lang=en", "en"), { redirectTo: "/en/tutors", remember: "en" });
 });
 
-test("pages without a twin only store an explicit choice", () => {
-  assert.deepEqual(get("/login", "?mode=signup&lang=en", "ko"), { remember: "en" });
+test("pages without a twin store an explicit choice and keep their path", () => {
+  assert.deepEqual(get("/login", "?mode=signup&lang=en", "ko"), { redirectTo: "/login?mode=signup", remember: "en" });
+  assert.deepEqual(get("/login", "?lang=ko", "ko"), { redirectTo: "/login", remember: "ko" });
   assert.deepEqual(get("/portal", "", "en"), {});
 });
 

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Spinner from "../../Spinner";
+import { usePortalText } from "../../PortalLocale";
 import styles from "../classroom.module.css";
 
 export type CalendarLesson = {
@@ -30,6 +31,7 @@ export default function ClassroomCalendar({
   initialLessonId?: number | null;
 }) {
   const router = useRouter();
+  const { locale, text: l, apiText } = usePortalText();
   const initialLesson = readOnly
     ? null
     : lessons.find((lesson) => lesson.id === initialLessonId && lesson.status !== "cancelled") ?? null;
@@ -104,14 +106,14 @@ export default function ClassroomCalendar({
       });
       const result = await response.json().catch(() => null);
       if (!response.ok) {
-        setMessage(result?.error || "취소를 신청하지 못했습니다.");
+        setMessage(apiText(result?.error, "취소를 신청하지 못했습니다.", "The cancellation could not be requested."));
         return;
       }
       setSelected(null);
       setReason("");
       router.refresh();
     } catch {
-      setMessage("네트워크를 확인해 주세요.");
+      setMessage(l("네트워크를 확인해 주세요.", "Check your connection."));
     } finally {
       setBusy(false);
     }
@@ -128,21 +130,21 @@ export default function ClassroomCalendar({
     setSelected(live[0]);
   }
 
-  const monthLabel = new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long" }).format(monthStart);
+  const monthLabel = new Intl.DateTimeFormat(locale === "ko" ? "ko-KR" : "en-US", { year: "numeric", month: "long" }).format(monthStart);
 
   return (
     <section className={styles.block}>
-      <h3>수업 일정</h3>
-      {!readOnly && <p className={styles.blockEmpty}>예정된 수업 날짜를 누르면 취소를 신청할 수 있습니다.</p>}
+      <h3>{l("수업 일정", "Lesson schedule")}</h3>
+      {!readOnly && <p className={styles.blockEmpty}>{l("예정된 수업 날짜를 누르면 취소를 신청할 수 있습니다.", "Select a day with a lesson to request a cancellation.")}</p>}
 
       <div className={styles.calHead}>
-        <button type="button" onClick={() => shiftMonth(-1)} aria-label="이전 달">←</button>
+        <button type="button" onClick={() => shiftMonth(-1)} aria-label={l("이전 달", "Previous month")}>←</button>
         <b>{monthLabel}</b>
-        <button type="button" onClick={() => shiftMonth(1)} aria-label="다음 달">→</button>
+        <button type="button" onClick={() => shiftMonth(1)} aria-label={l("다음 달", "Next month")}>→</button>
       </div>
 
       <div className={styles.calGrid} role="grid">
-        {["일", "월", "화", "수", "목", "금", "토"].map((day) => (
+        {l("일 월 화 수 목 금 토", "Sun Mon Tue Wed Thu Fri Sat").split(" ").map((day) => (
           <span className={styles.calDow} key={day}>{day}</span>
         ))}
         {cells.map((cell) => {
@@ -163,7 +165,7 @@ export default function ClassroomCalendar({
                     <small>{live[0].subject}</small>
                   </>
                 ) : (
-                  <b>수업 1+</b>
+                  <b>{l("수업 1+", "Lessons 1+")}</b>
                 )}
               </button>
             );
@@ -174,7 +176,7 @@ export default function ClassroomCalendar({
               {dayLessons.map((lesson) => (
                 lesson.status === "cancelled" ? (
                   <span className={styles.calCancelled} key={lesson.id} title={lesson.cancellationReason || undefined}>
-                    {lesson.startsAt.slice(0, 5)} 취소됨
+                    {lesson.startsAt.slice(0, 5)} {l("취소됨", "Cancelled")}
                   </span>
                 ) : (
                   <span className={styles.calLesson} key={lesson.id}>
@@ -190,7 +192,7 @@ export default function ClassroomCalendar({
 
       {pickedDay && (
         <div className={styles.cancelBox}>
-          <b>{pickedDay} · 취소할 수업을 선택해 주세요</b>
+          <b>{pickedDay} · {l("취소할 수업을 선택해 주세요", "Choose the lesson to cancel")}</b>
           <div className={styles.dayPicker}>
             {(byDate.get(pickedDay) ?? []).filter((lesson) => lesson.status !== "cancelled").map((lesson, index) => (
               <button
@@ -204,7 +206,7 @@ export default function ClassroomCalendar({
             ))}
           </div>
           <div className={styles.cancelActions}>
-            <button type="button" className={styles.cancelGhost} onClick={() => setPickedDay(null)}>닫기</button>
+            <button type="button" className={styles.cancelGhost} onClick={() => setPickedDay(null)}>{l("닫기", "Close")}</button>
           </div>
         </div>
       )}
@@ -213,20 +215,20 @@ export default function ClassroomCalendar({
         <div className={styles.cancelBox}>
           <b>{selected.date} {selected.startsAt.slice(0, 5)} · {selected.title}</b>
           <label>
-            <span>취소 사유</span>
+            <span>{l("취소 사유", "Reason for cancelling")}</span>
             <textarea
               ref={reasonRef}
               value={reason}
               onChange={(event) => setReason(event.target.value)}
               rows={3}
               maxLength={1000}
-              placeholder="취소가 필요한 이유를 적어 주세요."
+              placeholder={l("취소가 필요한 이유를 적어 주세요.", "Tell us why you need to cancel.")}
             />
           </label>
           {message && <p className={styles.toolMessage} data-tone="error" role="status">{message}</p>}
           <div className={styles.cancelActions}>
             <button type="button" onClick={fileCancellation} disabled={busy || reason.trim().length < 2}>
-              {busy ? <Spinner label="신청 중" /> : "수업 취소 신청"}
+              {busy ? <Spinner label={l("신청 중", "Sending")} /> : l("수업 취소 신청", "Request cancellation")}
             </button>
             <button
               type="button"
@@ -234,7 +236,7 @@ export default function ClassroomCalendar({
               onClick={() => { setSelected(null); setReason(""); setMessage(""); }}
               disabled={busy}
             >
-              닫기
+              {l("닫기", "Close")}
             </button>
           </div>
         </div>

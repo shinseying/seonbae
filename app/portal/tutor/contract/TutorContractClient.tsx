@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent, type PointerEvent } from "react";
 import { useRouter } from "next/navigation";
-import { useSeonbaeLocale } from "../../../../utils/i18n/client";
+import { localizeApiMessage, useSeonbaeLocale } from "../../../../utils/i18n/client";
 import {
   TUTOR_CONTRACT_CLAUSES,
   TUTOR_CONTRACT_COMPANY,
@@ -118,7 +118,7 @@ export default function TutorContractClient({
         }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || l("계약을 저장하지 못했습니다.", "The contract could not be saved."));
+      if (!response.ok) throw new Error(localizeApiMessage(locale, result.error, "계약을 저장하지 못했습니다.", "The contract could not be saved. Check your details and try again."));
       router.replace(result.destination || "/portal/tutor");
       router.refresh();
     } catch (error) {

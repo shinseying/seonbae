@@ -53,7 +53,7 @@ export default function BookingsPanel({
   classrooms?: ClassroomOption[];
   rematchTutors?: RematchTutor[];
 }) {
-  const { locale, text: l } = usePortalText();
+  const { locale, text: l, apiText } = usePortalText();
   const router = useRouter();
   const [items, setItems] = useState(bookings);
   const [forwardingId, setForwardingId] = useState<number | null>(null);
@@ -71,7 +71,7 @@ export default function BookingsPanel({
       if (response.ok) {
         setItems((rows) => rows.map((row) => (row.id === id ? { ...row, forwardedAt: result?.forwardedAt || new Date().toISOString() } : row)));
       } else {
-        window.alert(result?.error || l("전달하지 못했습니다.", "Could not forward."));
+        window.alert(apiText(result?.error, "전달하지 못했습니다.", "Could not forward."));
       }
     } finally {
       setForwardingId(null);
@@ -96,7 +96,7 @@ export default function BookingsPanel({
       });
       const movedResult = await moved.json().catch(() => null);
       if (!moved.ok) {
-        window.alert(movedResult?.error || l("다시 배정하지 못했습니다.", "Could not reassign."));
+        window.alert(apiText(movedResult?.error, "다시 배정하지 못했습니다.", "Could not reassign."));
         return;
       }
       setItems((rows) => rows.map((row) => (row.id === id
@@ -146,7 +146,7 @@ export default function BookingsPanel({
       });
       const result = await response.json().catch(() => null);
       if (!response.ok) {
-        window.alert(result?.error || l("처리하지 못했습니다.", "Could not process."));
+        window.alert(apiText(result?.error, "처리하지 못했습니다.", "Could not process."));
         return;
       }
       setItems((rows) => rows.filter((row) => row.id !== id));

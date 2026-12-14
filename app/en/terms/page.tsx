@@ -48,8 +48,8 @@ export default function EnglishTermsPage() {
 
         <article className={styles.document}>
           <p className={styles.notice}>
-            Effective December 14, 2026 · Service provider: Seonbae · Contact: {" "}
-            <a href="mailto:admissions@seonbaetutor.com">admissions@seonbaetutor.com</a>
+            Effective December 14, 2026 · Service provider: Seonbae · Contact:{" "}
+            please email us at admissions@seonbaetutor.com.
           </p>
 
           <section id="scope">
@@ -154,7 +154,7 @@ export default function EnglishTermsPage() {
             </ul>
             <h3>6.3 Requesting a refund</h3>
             <ul>
-              <li>To request a refund, contact <a href="mailto:admissions@seonbaetutor.com">Seonbae customer support</a>.</li>
+              <li>To request a refund, please email Seonbae customer support at admissions@seonbaetutor.com.</li>
               <li>The refund amount and process are confirmed based on the lessons actually held and the date of the refund request.</li>
             </ul>
           </section>
@@ -236,7 +236,7 @@ function LegalHeader() {
         <img src="/logo.png" alt="" width="40" height="40" />
         <strong>Seonbae</strong><span>EST. 2026</span>
       </Link>
-      <nav><Link href="/en/privacy">Privacy Policy</Link><Link href="/terms?lang=ko">KO</Link><Link href="/en/">Home ↗</Link></nav>
+      <nav><Link href="/en/privacy">Privacy Policy</Link><a href="/terms?lang=ko">KO</a><Link href="/en/">Home ↗</Link></nav>
     </header>
   );
 }

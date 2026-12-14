@@ -58,7 +58,8 @@ export type LocaleRoute = {
 
 /**
  * `?lang=` is an explicit choice (the KO/EN controls add it so they work
- * without JavaScript): it is stored and stripped. Otherwise a stored choice
+ * without JavaScript): it is stored and stripped on every page, because one left
+ * in the address would undo a later choice. Otherwise a stored choice
  * moves a paired page to its twin. With no choice yet, the URL decides and
  * nothing is stored here; the page's head script adopts it.
  */
@@ -76,15 +77,13 @@ export function routeLocale(input: {
   const stored = parseLocale(input.cookie);
   const page = pairedPage(input.pathname);
 
-  if (!page) return explicit ? { remember: explicit } : {};
-
   const wanted = explicit ?? stored;
-  if (!wanted || (!explicit && wanted === page.locale)) return {};
+  if (!wanted || (!explicit && (!page || wanted === page.locale))) return {};
 
   params.delete("lang");
   const query = params.toString();
   return {
-    redirectTo: `${pathInLocale(page.plain, wanted)}${query ? `?${query}` : ""}`,
+    redirectTo: `${page ? pathInLocale(page.plain, wanted) : input.pathname}${query ? `?${query}` : ""}`,
     ...(explicit ? { remember: explicit } : {}),
   };
 }

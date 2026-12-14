@@ -1,6 +1,6 @@
 "use client";
 
-import { useSeonbaeLocale } from "../../utils/i18n/client";
+import { localizeApiMessage, useSeonbaeLocale } from "../../utils/i18n/client";
 
 export function PortalText({ ko, en }: { ko: string; en: string }) {
   return <>{useSeonbaeLocale() === "ko" ? ko : en}</>;
@@ -11,6 +11,7 @@ export function usePortalText() {
   return {
     locale,
     text: (ko: string, en: string) => locale === "ko" ? ko : en,
+    apiText: (value: unknown, ko: string, en: string) => localizeApiMessage(locale, value, ko, en),
   };
 }
 

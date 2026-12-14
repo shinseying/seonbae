@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { serverText } from "../../../../utils/i18n/server";
 import { createClient } from "../../../../utils/supabase/server";
 import { zoomJoinUrl } from "../../../../utils/zoom/join-url";
 import ZoomMeetingRoom from "../../meeting/[sessionId]/ZoomMeetingRoom";
@@ -17,6 +18,7 @@ export default async function ConsultationMeetingPage({
   if (!Number.isSafeInteger(consultationId) || consultationId < 1) notFound();
 
   const supabase = await createClient();
+  const { text: l, locale } = await serverText();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -47,9 +49,9 @@ export default async function ConsultationMeetingPage({
   return (
     <main className={styles.page}>
       <header className={styles.topbar}>
-        <Link href={isAdmin ? "/admin/sessions" : "/portal"}>← 일정으로 돌아가기</Link>
-        <span><b>선배</b><small>FAMILY CONSULTATION</small></span>
-        <em>{isAdmin ? "선배팀 호스트" : "보호자"}</em>
+        <Link href={isAdmin ? "/admin/sessions" : "/portal"}>{l("← 일정으로 돌아가기", "← Back to schedule")}</Link>
+        <span><b>{l("선배", "Seonbae")}</b><small>FAMILY CONSULTATION</small></span>
+        <em>{isAdmin ? l("선배팀 호스트", "Seonbae host") : l("보호자", "Parent")}</em>
       </header>
 
       <section className={styles.heading}>
@@ -57,14 +59,14 @@ export default async function ConsultationMeetingPage({
           <p>PARENT · STARTUP TEAM · PRIVATE MEETING</p>
           <h1>{title}</h1>
           <span>
-            {formatDate(consultation.session_date)} · {consultation.starts_at.slice(0, 5)}
-            {" · "}{consultation.duration_minutes}분
+            {formatDate(consultation.session_date, locale)} · {consultation.starts_at.slice(0, 5)}
+            {" · "}{l(`${consultation.duration_minutes}분`, `${consultation.duration_minutes} min`)}
           </span>
         </div>
         <div className={styles.lessonMeta}>
-          <span>상담 주제</span><b>{topic}</b>
-          <span>담당</span><b>선배 창업팀</b>
-          <span>상태</span><b>{statusLabel(consultation.zoom_status)}</b>
+          <span>{l("상담 주제", "Topic")}</span><b>{topic}</b>
+          <span>{l("담당", "With")}</span><b>{l("선배 창업팀", "Seonbae founding team")}</b>
+          <span>{l("상태", "Status")}</span><b>{statusLabel(consultation.zoom_status, l)}</b>
         </div>
       </section>
 
@@ -78,8 +80,8 @@ export default async function ConsultationMeetingPage({
   );
 }
 
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat("ko-KR", {
+function formatDate(value: string, locale: "ko" | "en") {
+  return new Intl.DateTimeFormat(locale === "ko" ? "ko-KR" : "en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -87,10 +89,10 @@ function formatDate(value: string) {
   }).format(new Date(`${value}T00:00:00`));
 }
 
-function statusLabel(value: string) {
-  if (value === "live") return "진행 중";
-  if (value === "ended") return "종료";
-  if (value === "cancelled") return "취소";
-  if (value === "scheduled") return "입장 준비";
-  return "Zoom 준비 중";
+function statusLabel(value: string, l: (ko: string, en: string) => string) {
+  if (value === "live") return l("진행 중", "In progress");
+  if (value === "ended") return l("종료", "Ended");
+  if (value === "cancelled") return l("취소", "Cancelled");
+  if (value === "scheduled") return l("입장 준비", "Ready to join");
+  return l("Zoom 준비 중", "Preparing Zoom");
 }
