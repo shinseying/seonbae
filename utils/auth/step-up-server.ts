@@ -1,6 +1,7 @@
 import "server-only";
 
 import { cookies } from "next/headers";
+import { after } from "next/server";
 import {
   ADMIN_STEP_COOKIE,
   createVerificationCode,
@@ -13,6 +14,8 @@ import {
   verificationCodeDigest,
 } from "./access-gate";
 import { sendLoginVerificationEmail } from "../email/login-verification";
+import { rememberRecipientLocale } from "../email/recipient-locale";
+import { serverText } from "../i18n/server";
 
 const CHALLENGE_SECONDS = 10 * 60;
 const REMEMBER_SECONDS = 400 * 24 * 60 * 60;
@@ -63,6 +66,7 @@ export async function issueUserChallenge(input: {
       code,
       expiresAt,
       userId: input.userId,
+      locale: (await serverText()).locale,
     });
   } catch (error) {
     cookieStore.delete(USER_CHALLENGE_COOKIE);
@@ -91,6 +95,10 @@ export async function setUserVerified(input: {
     cookieOptions(input.remember ? REMEMBER_SECONDS : undefined),
   );
   cookieStore.delete(USER_CHALLENGE_COOKIE);
+
+  // Later emails to this account follow the language it signed in with.
+  const { locale } = await serverText();
+  after(() => rememberRecipientLocale(input.userId, locale));
 
   // Every completed sign-in restarts this account's window on this browser.
   const trust = await signAccessGate({

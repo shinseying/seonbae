@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
   try {
     await sendAdminEventEmail({
       eventKey: `classroom-end-${saved.id}`,
-      eyebrow: "Seonbae classrooms",
+      eyebrow: "교실",
       heading: "매칭 종료 요청이 접수되었습니다.",
       subject: `[선배 관리자] 매칭 종료 요청 · ${room.title || `교실 ${room.id}`}`,
       rows: [

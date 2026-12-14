@@ -161,7 +161,7 @@ export async function POST(request: NextRequest) {
   try {
     await sendAdminEventEmail({
       eventKey: `tutor-session-${savedSession.id}`,
-      eyebrow: "Seonbae lessons",
+      eyebrow: "수업",
       heading: "튜터가 새 Zoom 수업을 만들었습니다.",
       subject: `[선배 관리자] 새 Zoom 수업 · ${title}`,
       rows: [

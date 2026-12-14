@@ -76,11 +76,15 @@ const socials = [
 
     <dl class="footer-business">
       <div><dt><T en="Company" ko="상호명" /></dt><dd>주식회사 선배</dd></div>
-      <div><dt><T en="CEO" ko="대표자명" /></dt><dd>이윤재</dd></div>
+      <div><dt><T en="CEO" ko="대표자명" /></dt><dd>오병국</dd></div>
       <div><dt><T en="Business registration no." ko="사업자등록번호" /></dt><dd>476-88-03992</dd></div>
       <div><dt><T en="Phone" ko="연락처" /></dt><dd><a href="tel:01048980623">010-4898-0623</a>, <a href="tel:01057474731">010-5747-4731</a></dd></div>
       <div><dt><T en="Address" ko="주소" /></dt><dd>인천광역시 연수구 인천타워대로 301, 비동 1209호(송도동, 송도센텀하이브)</dd></div>
     </dl>
+    <div class="footer-notice">
+      <p><T en="주식회사 선배 (Seonbae) is responsible for every product sold on the sites Seonbae operates." ko="선배에서 운영하는 사이트에서 판매되는 모든 상품은 주식회사 선배에서 책임지고 있습니다." /></p>
+      <p><T en="Complaints contact: Byeongguk Oh / Phone" ko="민원 담당자 오병국 / 연락처" /> <a href="tel:01057474731">010-5747-4731</a></p>
+    </div>
   </div>
 </footer>
 
@@ -197,8 +201,9 @@ const socials = [
   }
   .footer-business div { display: flex; gap: 6px; }
   .footer-business dt::after { content: ':'; }
-  .footer-business a { color: inherit; }
-  .footer-business a:hover { color: var(--on-dark); }
+  .footer-business a, .footer-notice a { color: inherit; }
+  .footer-business a:hover, .footer-notice a:hover { color: var(--on-dark); }
+  .footer-notice { margin-top: 14px; color: var(--on-dark-soft); font-size: 0.8rem; line-height: 1.6; }
 
   @media (max-width: 860px) {
     .footer-grid { grid-template-columns: 1fr; }

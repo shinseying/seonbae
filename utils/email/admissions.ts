@@ -56,7 +56,7 @@ function accountReviewHtml(input: AccountReviewEmail) {
     : "";
 
   return emailShell({
-    eyebrow: "Seonbae admissions",
+    eyebrow: "가입 심사",
     heading: "새 계정 심사가 도착했습니다.",
     body: detailTable([
       ["요청 번호", String(input.requestId)],

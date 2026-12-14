@@ -1,0 +1,136 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import T from '../T.astro';
+
+// Shared frame for the terms and the privacy policy: the site's own header,
+// hero and footer around a contents list and one long document. The document
+// itself is a separate component per language, because the two are written
+// apart rather than translated line by line.
+interface Props {
+  path: '/terms' | '/privacy';
+  title: string;
+  titleKo: string;
+  version: string;
+  copy: string;
+  copyKo: string;
+  // [section id, English label, Korean label]
+  sections: Array<[string, string, string]>;
+}
+const { path, title, titleKo, version, copy, copyKo, sections } = Astro.props;
+---
+<Base active={path} showConversion={false}>
+  <PageHero
+    eyebrow={`Version ${version}`}
+    eyebrowKo={`버전 ${version}`}
+    bg="cream"
+    compact={true}
+    copy={copy}
+    copyKo={copyKo}
+  >
+    <T en={title} ko={titleKo} />
+  </PageHero>
+
+  <section class="section bg-white legal">
+    <div class="container legal-layout">
+      <nav class="legal-toc" aria-labelledby="legal-toc-title">
+        <b id="legal-toc-title"><T en="Contents" ko="목차" /></b>
+        {sections.map(([id, label, labelKo]) => <a href={`#${id}`}><T en={label} ko={labelKo} /></a>)}
+      </nav>
+      <article class="legal-document"><slot /></article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal { padding-top: clamp(32px, 4vw, 56px); }
+  .legal-layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 800px);
+    gap: clamp(32px, 6vw, 88px);
+    align-items: start;
+  }
+  .legal-toc {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    display: grid;
+    gap: 10px;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--canvas);
+  }
+  .legal-toc b { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+  .legal-toc a { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+  .legal-toc a:hover { color: var(--violet); text-decoration: underline; text-underline-offset: 3px; }
+
+  .legal-document { min-width: 0; color: var(--muted); }
+  /* The documents are separate components, so these reach into the slot. */
+  .legal-document :global(.legal-notice) {
+    margin-bottom: 40px;
+    padding: 18px 20px;
+    border-radius: var(--r-md);
+    background: var(--butter);
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+  .legal-document :global(section) {
+    padding-bottom: 40px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .legal-document :global(section:last-of-type) { padding-bottom: 0; margin-bottom: 0; border: 0; }
+  .legal-document :global(h2) {
+    margin-bottom: 16px;
+    color: var(--ink);
+    font-size: clamp(1.3rem, 2vw, 1.55rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .legal-document :global(h3) { margin: 24px 0 10px; color: var(--ink); font-size: 1.05rem; font-weight: 700; }
+  .legal-document :global(p),
+  .legal-document :global(li) { font-size: 1rem; line-height: 1.75; }
+  .legal-document :global(p + p),
+  .legal-document :global(ul + p),
+  .legal-document :global(ol + p) { margin-top: 14px; }
+  .legal-document :global(ul),
+  .legal-document :global(ol) { margin-block: 12px; padding-left: 22px; }
+  .legal-document :global(ul) { list-style: disc; }
+  .legal-document :global(ol) { list-style: decimal; }
+  .legal-document :global(li + li) { margin-top: 6px; }
+  .legal-document :global(strong) { color: var(--ink); }
+  .legal-document :global(a) {
+    color: var(--violet);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .legal-document :global(.legal-table) {
+    margin-block: 20px;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+  }
+  .legal-document :global(table) { width: 100%; min-width: 680px; border-collapse: collapse; }
+  .legal-document :global(th),
+  .legal-document :global(td) {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .legal-document :global(tbody tr:last-child td) { border-bottom: 0; }
+  .legal-document :global(th) { background: var(--canvas); color: var(--ink); font-weight: 700; }
+
+  @media (max-width: 960px) {
+    .legal-layout { grid-template-columns: minmax(0, 1fr); }
+    .legal-toc { position: static; grid-template-columns: 1fr 1fr; }
+    .legal-toc b { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .legal-toc { grid-template-columns: 1fr; }
+  }
+</style>

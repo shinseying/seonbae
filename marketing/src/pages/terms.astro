@@ -1,0 +1,33 @@
+---
+import { TERMS_VERSION } from '../../../utils/auth/legal';
+import LegalPage from '../components/legal/LegalPage.astro';
+import TermsEn from '../components/legal/TermsEn.astro';
+import TermsKo from '../components/legal/TermsKo.astro';
+import { localeFromPath } from '../i18n/locale';
+
+const Document = localeFromPath(Astro.url.pathname) === 'en' ? TermsEn : TermsKo;
+const sections: Array<[string, string, string]> = [
+  ['scope', '1. Purpose and scope', '1. 목적과 적용'],
+  ['service', '2. Services', '2. 서비스'],
+  ['account', '3. Accounts and security', '3. 계정과 보안'],
+  ['children', '4. Minors', '4. 미성년자'],
+  ['lessons', '5. Consultations, matching, and lessons', '5. 상담·매칭·수업'],
+  ['refund', '6. Refund policy', '6. 환불 정책'],
+  ['conduct', '7. User obligations', '7. 이용자 의무'],
+  ['ip', '8. Intellectual property', '8. 지식재산권'],
+  ['availability', '9. Changes, suspension, and termination', '9. 변경·중단·해지'],
+  ['liability', '10. Liability and disputes', '10. 책임과 분쟁'],
+  ['changes', '11. Changes to these terms', '11. 약관 변경'],
+];
+---
+<LegalPage
+  path="/terms"
+  title="Terms of Service"
+  titleKo="이용약관"
+  version={TERMS_VERSION}
+  copy="These terms set the basic rules between Seonbae and users of the website, member accounts, learning portal, consultations, and tutor matching services."
+  copyKo="이 약관은 선배 웹사이트, 회원 계정, 학습 포털, 상담과 튜터 연결 서비스를 이용할 때 선배와 이용자 사이에 적용되는 기본 원칙을 정합니다."
+  sections={sections}
+>
+  <Document />
+</LegalPage>

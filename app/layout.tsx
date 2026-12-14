@@ -29,9 +29,6 @@ const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
-  // Chrome reads the manifest, not the icon list, when it builds a home-screen
-  // or new-tab shortcut tile, so it has to be declared on the Next routes too.
-  manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
     siteName: "Seonbae",

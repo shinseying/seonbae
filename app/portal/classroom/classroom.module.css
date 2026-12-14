@@ -1,13 +1,13 @@
 /* Same shell as the other portal tabs: their tokens, their responsive padding,
    and the same 1120px column, so this page scales with them. */
-.page{--navy:#09192f;--blue:#132a4b;--paper:#f4f0e7;--card:#fffdf8;--line:rgba(19,42,75,.15);--red:#c7443b;--text:#17223a;--muted:#667083;min-height:100vh;background:radial-gradient(820px 420px at 92% -7%,rgba(199,68,59,.10),transparent 62%),var(--paper);color:var(--text);font-family:"Pretendard","Noto Sans KR",sans-serif;padding-left:304px;transition:padding-left .22s ease}
+.page{--navy:#15303f;--blue:#163a51;--paper:#fbf7ef;--card:#fffdf7;--line:rgba(19,24,27,.15);--red:#c1663a;--text:#201e19;--muted:#565759;min-height:100vh;background:radial-gradient(820px 420px at 92% -7%,rgba(193,102,58,.10),transparent 62%),var(--paper);color:var(--text);font-family:"Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;padding-left:304px;transition:padding-left .22s ease}
 .shell{max-width:1120px;margin:0 auto;padding:clamp(28px,4vw,56px) clamp(16px,4vw,42px) 72px;display:flex;flex-direction:column;gap:18px}
-.heading p{margin:0;font:700 .64rem "Courier Prime",monospace;letter-spacing:.16em;color:var(--red)}
-.heading h1{font-family:"Gowun Batang",serif;font-size:clamp(2.1rem,4.4vw,3.6rem);line-height:1.05;letter-spacing:-.05em;color:var(--blue);margin:6px 0 10px}
+.heading p{margin:0;font:700 .64rem "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;letter-spacing:.16em;color:var(--red)}
+.heading h1{font-family:"Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;font-size:clamp(2.1rem,4.4vw,3.6rem);line-height:1.05;letter-spacing:-.05em;color:var(--text);margin:6px 0 10px}
 .heading span{font-size:.82rem;line-height:1.65;color:var(--muted)}
 .message{margin:0;padding:12px 14px;border-radius:10px;background:#fbeed8;font-size:.84rem}
 
-.requests{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.requests{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .requests h2{margin:0 0 12px;font-size:1rem}
 .requests article{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line,#e5ddcd)}
 .requests article b{display:block;font-size:.9rem}
@@ -16,11 +16,11 @@
 .requestActions button{padding:8px 16px;border:0;border-radius:8px;background:#163a51;color:#fff;font-weight:700;font-size:.78rem;cursor:pointer}
 .ghost{background:transparent!important;color:#b3452a!important;border:1px solid rgba(179,69,42,.4)!important}
 
-.joinForm{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.joinForm{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .joinForm>div{grid-column:1/-1}
 .joinForm h2{margin:0 0 4px;font-size:1rem}
 .joinForm p{margin:0;font-size:.8rem;color:var(--muted)}
-.joinForm label{display:grid;gap:6px;font-size:.74rem;font-weight:700;color:#53636c}
+.joinForm label{display:grid;gap:6px;font-size:.74rem;font-weight:700;color:#565759}
 .joinForm input{padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit;font-size:.86rem}
 .joinForm button{padding:12px 20px;border:0;border-radius:9px;background:#163a51;color:#fff;font-weight:700;cursor:pointer}
 .joinForm button:disabled{opacity:.6}
@@ -29,9 +29,9 @@
    else happens after walking in. */
 .listShell{min-height:100vh}
 .roomList{display:flex;flex-direction:column;gap:10px}
-.roomCard{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:inherit;text-decoration:none;transition:border-color .18s,transform .18s}
+.roomCard{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;color:inherit;text-decoration:none;transition:border-color .18s,transform .18s}
 .roomCard:hover{border-color:var(--blue);transform:translateY(-1px)}
-.roomCard:focus-visible{outline:3px solid #2d789c;outline-offset:2px}
+.roomCard:focus-visible{outline:3px solid #163a51;outline-offset:2px}
 .roomCard h2{margin:0 0 4px;font-size:1rem}
 .roomCard p{margin:0;font-size:.8rem;color:var(--muted)}
 .roomArrow{font-size:1.1rem;color:var(--blue)}
@@ -58,12 +58,12 @@
 .item b{display:block;font-size:.88rem}
 .item small{color:var(--muted);font-size:.72rem}
 .item span{padding:3px 10px;border-radius:999px;font-size:.68rem;font-weight:800;background:rgba(22,58,81,.08);color:var(--blue)}
-.item span[data-status="submitted"]{background:#e6eef5;color:#315777}
+.item span[data-status="submitted"]{background:#e7e1d2;color:#163a51}
 .item span[data-status="graded"]{background:rgba(79,124,82,.12);color:#4f7c52}
 .item span[data-status="needs_revision"]{background:#f7e6e1;color:#963b32}
 .item a{color:#c1663a;font-weight:700;font-size:.78rem;text-decoration:none}
 .feedback{grid-column:1/-1;margin:6px 0 0;padding:10px 12px;border-radius:9px;background:rgba(0,0,0,.03);font-size:.8rem;line-height:1.55;white-space:pre-wrap}
-.empty{padding:40px;text-align:center;color:var(--muted);font-size:.86rem;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.empty{padding:40px;text-align:center;color:var(--muted);font-size:.86rem;background:var(--card);border:1px solid var(--line);border-radius:14px}
 @media(max-width:860px){.joinForm{grid-template-columns:1fr}}
 
 .matchRow{align-items:flex-start!important}
@@ -80,7 +80,7 @@
 .toolWide{grid-column:1/-1}
 .toolForm button{grid-column:1/-1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border:0;border-radius:9px;background:var(--blue);color:#fff;font-weight:700;font-size:.82rem;cursor:pointer}
 .toolForm button:disabled{opacity:.6;cursor:default}
-.toolMessage{margin:10px 0 0;padding:10px 13px;border-radius:9px;font-size:.8rem;background:rgba(19,42,75,.06)}
+.toolMessage{margin:10px 0 0;padding:10px 13px;border-radius:9px;font-size:.8rem;background:rgba(19,24,27,.06)}
 .toolMessage[data-tone="error"]{background:#fbeee9;color:#8f302b}
 
 /* A compact review queue follows the same list → work → return rhythm tutors
@@ -94,7 +94,7 @@
 .reviewTabs button[data-active="true"]{border-color:#163a51;background:#163a51;color:#fff}
 .reviewTabs button span{min-width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:rgba(22,58,81,.08);font-size:.58rem}
 .reviewTabs button[data-active="true"] span{background:rgba(255,255,255,.16)}
-.reviewTabs button:focus-visible,.reviewList>button:focus-visible,.returnActions button:focus-visible,.studentWork a:focus-visible{outline:3px solid #2d789c;outline-offset:2px}
+.reviewTabs button:focus-visible,.reviewList>button:focus-visible,.returnActions button:focus-visible,.studentWork a:focus-visible{outline:3px solid #163a51;outline-offset:2px}
 .reviewWorkspace{display:grid;grid-template-columns:minmax(220px,.7fr) minmax(0,1.45fr);min-height:390px}
 .reviewList{border-right:1px solid var(--line)}
 .reviewList>button{width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
@@ -104,14 +104,14 @@
 .reviewList b{overflow:hidden;font-size:.76rem;text-overflow:ellipsis;white-space:nowrap}
 .reviewList small{color:var(--muted);font-size:.62rem}
 .reviewList i,.reviewTitle i{flex:none;padding:4px 7px;border-radius:99px;background:#f2ead6;color:#765a1b;font-size:.56rem;font-style:normal;font-weight:800}
-.reviewList i[data-status="submitted"],.reviewTitle i[data-status="submitted"]{background:#e6eef5;color:#315777}
+.reviewList i[data-status="submitted"],.reviewTitle i[data-status="submitted"]{background:#e7e1d2;color:#163a51}
 .reviewList i[data-status="graded"],.reviewTitle i[data-status="graded"]{background:#e4efe5;color:#315f3f}
 .reviewList i[data-status="needs_revision"],.reviewTitle i[data-status="needs_revision"]{background:#f7e6e1;color:#963b32}
 .reviewDetail{min-width:0;padding:20px}
 .reviewTitle{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .reviewTitle span{color:#c1663a;font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .reviewTitle h4{margin:4px 0 0;font-size:1.08rem}
-.reviewInstructions{margin:14px 0 0;color:#505861;font-size:.73rem;line-height:1.65;white-space:pre-wrap}
+.reviewInstructions{margin:14px 0 0;color:#565759;font-size:.73rem;line-height:1.65;white-space:pre-wrap}
 .reviewMeta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:17px 0 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--line)}
 .reviewMeta div{padding:10px 12px;background:var(--card)}
 .reviewMeta dt{color:var(--muted);font-size:.58rem}
@@ -154,11 +154,11 @@
 .calLesson:hover{opacity:.88}
 .calLessonCell{min-width:0;min-height:74px;display:flex;flex-direction:column;gap:2px;padding:6px;border:0;border-radius:10px;background:var(--blue);color:#fff;text-align:left;cursor:pointer;transition:opacity .15s}
 .calLessonCell:hover{opacity:.88}
-.calLessonCell:focus-visible{outline:3px solid #2d789c;outline-offset:2px}
+.calLessonCell:focus-visible{outline:3px solid #163a51;outline-offset:2px}
 .calLessonCell span{font-size:.7rem;opacity:.72}
 .calLessonCell b{font-size:.78rem}
 .calLessonCell small{overflow:hidden;font-size:.66rem;text-overflow:ellipsis;white-space:nowrap}
-.calCancelled{padding:5px 6px;border-radius:7px;background:rgba(199,68,59,.12);color:var(--red);font-size:.66rem;font-weight:700}
+.calCancelled{padding:5px 6px;border-radius:7px;background:rgba(193,102,58,.12);color:var(--red);font-size:.66rem;font-weight:700}
 .calNone{flex:1}
 .cancelBox{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--card);display:grid;gap:10px}
 .cancelBox label{display:grid;gap:6px;font-size:.72rem;font-weight:700;color:var(--muted)}
@@ -166,7 +166,7 @@
 .dayPicker{display:grid;gap:8px}
 .dayPicker button{min-height:44px;padding:8px 14px;border:1px solid var(--blue);border-radius:9px;background:transparent;color:var(--blue);font:inherit;font-size:.8rem;font-weight:700;text-align:left;cursor:pointer}
 .cancelActions{display:flex;gap:8px}
-.cancelActions button{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:0;border-radius:9px;background:var(--red);color:#fff;font-weight:700;font-size:.8rem;cursor:pointer}
+.cancelActions button{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:0;border-radius:9px;background:#b3452a;color:#fff;font-weight:700;font-size:.8rem;cursor:pointer}
 .cancelActions button:disabled{opacity:.55;cursor:default}
 .cancelGhost{background:transparent!important;color:var(--muted)!important;border:1px solid var(--line)!important}
 @media(max-width:640px){.calCell,.calLessonCell{min-height:60px}.calLesson,.calCancelled{font-size:.6rem}.calLessonCell{padding:4px}.calLessonCell b{font-size:.68rem}.calLessonCell small{font-size:.58rem}}
@@ -182,7 +182,7 @@
 .skelHeading{width:132px;height:15px;margin-bottom:12px}
 .skelDay{min-height:74px;border:1px solid var(--line);border-radius:10px;background:#f2ece1}
 .skelRow{height:56px;margin-bottom:8px;border-radius:11px}
-.skelRoom{height:84px;border-radius:16px}
+.skelRoom{height:84px;border-radius:14px}
 @keyframes classroomShimmer{to{background-position:-220% 0}}
 @media(max-width:760px){.skelDay{min-height:60px}}
 @media(prefers-reduced-motion:reduce){.skeleton{animation:none}}

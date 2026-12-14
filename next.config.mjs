@@ -46,8 +46,10 @@ const nextConfig = {
           "/how-it-works",
           "/mock-exams",
           "/pricing",
+          "/privacy",
           "/resources",
           "/subjects",
+          "/terms",
           "/tutors",
           "/verification",
           "/404",
@@ -100,6 +102,10 @@ const nextConfig = {
           destination: "/marketing/pricing/index.html",
         },
         {
+          source: "/privacy",
+          destination: "/marketing/privacy/index.html",
+        },
+        {
           source: "/resources",
           destination: "/marketing/resources/index.html",
         },
@@ -114,6 +120,10 @@ const nextConfig = {
         {
           source: "/subjects/:slug",
           destination: "/marketing/subjects/:slug/index.html",
+        },
+        {
+          source: "/terms",
+          destination: "/marketing/terms/index.html",
         },
         {
           source: "/tutors",

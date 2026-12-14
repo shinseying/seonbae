@@ -41,7 +41,7 @@ export async function sendTutorAccountCreatedEmail(input: TutorAccountEmail) {
 
 function html(input: TutorAccountEmail) {
   return emailShell({
-    eyebrow: "Seonbae tutor",
+    eyebrow: "튜터 계정",
     heading: `${input.fullName} 선배님, 계정이 준비되었습니다.`,
     body: `<p style="margin:0 0 16px">심사가 완료되어 선배 튜터 계정을 준비했습니다. 아래 링크에서 비밀번호를 설정해 주세요.</p>`
       + detailTable([["아이디", input.email]])

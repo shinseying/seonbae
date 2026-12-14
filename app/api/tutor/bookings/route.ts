@@ -80,7 +80,7 @@ export async function PATCH(request: NextRequest) {
       ]);
       await sendAdminEventEmail({
         eventKey: `booking-declined-${id}-${profile.tutor_registry_id}`,
-        eyebrow: "Seonbae matches",
+        eyebrow: "매칭",
         heading: "튜터가 매칭 요청을 거절했습니다. 다른 튜터를 배정해 주세요.",
         subject: `[선배 관리자] 매칭 거절 · ${booking?.name || `요청 ${id}`}`,
         rows: [

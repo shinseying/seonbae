@@ -1,4 +1,5 @@
 import "server-only";
+import type { SiteLocale } from "../i18n/locale-routing";
 import { actionButton, detailTable, emailShell, escapeHtml } from "./layout";
 
 export type MatchEndedEmail = {
@@ -13,6 +14,7 @@ export type MatchEndedEmail = {
   availableUntil: string;
   cancelledLessons: number;
   portalUrl: string;
+  locale: SiteLocale;
 };
 
 // One mail per person, so no one sees another family's or the tutor's
@@ -23,23 +25,30 @@ export async function sendMatchEndedEmail(input: MatchEndedEmail) {
   const from = process.env.ADMISSIONS_FROM_EMAIL;
   if (!apiKey || !from) throw new Error("Match-ended email delivery is not configured.");
 
-  const endedOn = koreanDate(input.endedAt);
-  const keptUntil = koreanDate(input.availableUntil);
+  const l = (ko: string, en: string) => (input.locale === "en" ? en : ko);
+  const endedOn = longDate(input.endedAt, input.locale);
+  const keptUntil = longDate(input.availableUntil, input.locale);
   const forFamily = input.audience !== "tutor";
   const heading = forFamily
-    ? `${input.tutorName} 선배와의 매칭이 종료되었습니다.`
-    : `${input.studentName} 학생과의 매칭이 종료되었습니다.`;
+    ? l(`${input.tutorName} 선배와의 매칭이 종료되었습니다.`, `Your match with ${input.tutorName} has ended.`)
+    : l(`${input.studentName} 학생과의 매칭이 종료되었습니다.`, `Your match with ${input.studentName} has ended.`);
   const rows: Array<[string, string]> = [
-    ["교실", input.classroomTitle],
-    [forFamily ? "튜터" : "학생", forFamily ? input.tutorName : input.studentName],
-    ["종료일", endedOn],
-    ["취소된 예정 수업", `${input.cancelledLessons}건`],
+    [l("교실", "Classroom"), input.classroomTitle],
+    [forFamily ? l("튜터", "Tutor") : l("학생", "Student"), forFamily ? input.tutorName : input.studentName],
+    [l("종료일", "Ended on"), endedOn],
+    [l("취소된 예정 수업", "Upcoming lessons cancelled"), l(`${input.cancelledLessons}건`, String(input.cancelledLessons))],
   ];
-  if (forFamily) rows.push(["기록 보관", `${keptUntil}까지`]);
+  if (forFamily) rows.push([l("기록 보관", "Records kept until"), l(`${keptUntil}까지`, keptUntil)]);
 
   const explanation = forFamily
-    ? `예정되어 있던 수업과 Zoom 회의는 취소되었습니다. 지난 수업, 숙제와 피드백은 ${keptUntil}까지 내 교실에서 볼 수 있고, ‘기록 전체 내려받기 (ZIP)’로 저장할 수 있습니다. 그 뒤에는 기록과 파일이 삭제됩니다.`
-    : "예정되어 있던 수업과 Zoom 회의는 취소되었고, 이 교실은 내 교실 목록에서 빠졌습니다. 교실 자리는 새 매칭에 다시 쓸 수 있습니다.";
+    ? l(
+        `${input.name}님, 예정되어 있던 수업과 Zoom 회의는 취소되었습니다. 지난 수업, 숙제와 피드백은 ${keptUntil}까지 내 교실에서 볼 수 있고, ‘기록 전체 내려받기 (ZIP)’로 저장할 수 있습니다. 그 뒤에는 기록과 파일이 삭제됩니다.`,
+        `Hello ${input.name}, the upcoming lessons and Zoom meetings have been cancelled. You can still see past lessons, homework and feedback in My classrooms until ${keptUntil}, and save them there as a ZIP file. After that, the records and files are deleted.`,
+      )
+    : l(
+        `${input.name}님, 예정되어 있던 수업과 Zoom 회의는 취소되었고, 이 교실은 내 교실 목록에서 빠졌습니다. 교실 자리는 새 매칭에 다시 쓸 수 있습니다.`,
+        `Hello ${input.name}, the upcoming lessons and Zoom meetings have been cancelled, and this classroom is no longer in your list. The seat is free for a new match.`,
+      );
 
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -51,18 +60,18 @@ export async function sendMatchEndedEmail(input: MatchEndedEmail) {
     body: JSON.stringify({
       from,
       to: [input.to],
-      subject: `[선배] 매칭 종료 안내 · ${input.classroomTitle}`,
+      subject: l(`[선배] 매칭 종료 안내 · ${input.classroomTitle}`, `[Seonbae] Your match has ended · ${input.classroomTitle}`),
       html: emailShell({
-        eyebrow: "Seonbae classroom",
+        eyebrow: l("교실", "Classroom"),
         heading,
-        body: `<p style="margin:0 0 16px">${escapeHtml(input.name)}님, ${escapeHtml(explanation)}</p>`
+        body: `<p style="margin:0 0 16px">${escapeHtml(explanation)}</p>`
           + detailTable(rows)
-          + actionButton(input.portalUrl, forFamily ? "내 교실에서 기록 보기" : "튜터 포털 열기"),
-        footnote: "문의가 있으면 이 메일에 회신하지 말고 admissions@seonbaetutor.com으로 연락해 주세요.",
+          + actionButton(input.portalUrl, forFamily ? l("내 교실에서 기록 보기", "See the records") : l("튜터 포털 열기", "Open the tutor portal")),
+        footnote: l("문의가 있으면 이 메일에 회신하지 말고 admissions@seonbaetutor.com으로 연락해 주세요.", "Please do not reply to this email. For questions, write to admissions@seonbaetutor.com."),
       }),
       text: [
         heading,
-        `${input.name}님, ${explanation}`,
+        explanation,
         ...rows.map(([label, value]) => `${label}: ${value}`),
         input.portalUrl,
       ].join("\n"),
@@ -77,6 +86,6 @@ export async function sendMatchEndedEmail(input: MatchEndedEmail) {
   }
 }
 
-function koreanDate(value: string) {
-  return new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "long" }).format(new Date(value));
+function longDate(value: string, locale: SiteLocale) {
+  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "ko-KR", { timeZone: "Asia/Seoul", dateStyle: "long" }).format(new Date(value));
 }

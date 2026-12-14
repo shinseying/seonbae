@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { sendAdmissionsAccountReviewEmail } from "../../../../utils/email/admissions";
+import { EMAIL_LOCALE_KEY } from "../../../../utils/email/recipient-locale";
+import { serverText } from "../../../../utils/i18n/server";
 import { PRIVACY_POLICY_VERSION, TERMS_VERSION } from "../../../../utils/auth/legal";
 import { getPasswordPolicyError } from "../../../../utils/auth/password";
 import { normalizePhone } from "../../../../utils/auth/phone";
@@ -165,6 +167,7 @@ export async function POST(request: NextRequest) {
         terms_agreed: true,
         terms_version: TERMS_VERSION,
         age_confirmed: true,
+        [EMAIL_LOCALE_KEY]: (await serverText()).locale,
       },
       emailRedirectTo: `${request.nextUrl.origin}/api/auth/callback?next=${confirmationDestination}`,
     },

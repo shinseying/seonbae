@@ -8,7 +8,7 @@
   --orange: #c1663a;
   --green: #477653;
   --text: #201e19;
-  --muted: #687179;
+  --muted: #565759;
   min-height: 100vh;
   padding-left: 304px;
   background: radial-gradient(ellipse 46rem 32rem at 106% 0%, rgba(114, 149, 117, 0.13), transparent 68%), var(--paper);
@@ -105,7 +105,7 @@
 .turnInForm button:focus-visible,
 .submittedActions button:focus-visible,
 .fileLink:focus-visible,
-.sectionTitle > a:focus-visible { outline: 3px solid #2d789c; outline-offset: 2px; }
+.sectionTitle > a:focus-visible { outline: 3px solid #163a51; outline-offset: 2px; }
 
 .notice {
   margin: 0 0 14px;
@@ -191,7 +191,7 @@
   font-size: 0.63rem;
   font-weight: 800;
 }
-.status[data-status="submitted"] { background: #e6eef5; color: #315777; }
+.status[data-status="submitted"] { background: #e7e1d2; color: #163a51; }
 .status[data-status="graded"] { background: #e4efe5; color: #315f3f; }
 .status[data-status="needs_revision"] { background: #f7e6e1; color: #963b32; }
 
@@ -214,7 +214,7 @@
 .myWork { margin-top: 24px; padding-top: 21px; border-top: 1px solid var(--line); }
 .detailSection h3,
 .myWork h3 { margin: 0; font-size: 0.82rem; }
-.instructions { margin: 10px 0 0; color: #505861; font-size: 0.78rem; line-height: 1.7; white-space: pre-wrap; }
+.instructions { margin: 10px 0 0; color: #565759; font-size: 0.78rem; line-height: 1.7; white-space: pre-wrap; }
 .fileLink {
   width: fit-content;
   max-width: 100%;

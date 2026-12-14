@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
   try {
     await sendAdminEventEmail({
       eventKey: `session-cancelled-${sessionId}-${Date.parse(now)}`,
-      eyebrow: "Seonbae lesson update",
+      eyebrow: "수업 변경",
       heading: "수업이 취소되었습니다.",
       subject: `[선배 관리자] 수업 취소 · ${session.title}`,
       rows: [

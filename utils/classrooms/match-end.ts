@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { sendMatchEndedEmail } from "../email/match-ended";
+import { recipientLocale } from "../email/recipient-locale";
 import { deleteZoomMeeting, ZoomApiError } from "../zoom/server";
 
 // Ending a tutor-student match (migration 20260928030039). The classroom is
@@ -197,9 +198,8 @@ export async function notifyMatchEnded(
   const ids = [room.student_id, ...(members ?? []).map((row) => row.user_id), ...(tutorAccount ? [tutorAccount.id] : [])];
   const { data: people } = await admin.from("profiles").select("id,full_name,email").in("id", ids);
   const byId = new Map((people ?? []).map((row) => [row.id, row]));
-  const studentName = byId.get(room.student_id)?.full_name || "학생";
-  const tutorName = tutor?.name || "담당 튜터";
-  const title = room.title || `교실 ${room.id}`;
+  const studentName = byId.get(room.student_id)?.full_name;
+  const tutorName = tutor?.name;
 
   const recipients: Array<{ id: string; audience: "student" | "parent" | "tutor"; path: string }> = [
     { id: room.student_id, audience: "student", path: "/portal/classroom" },
@@ -213,18 +213,20 @@ export async function notifyMatchEnded(
     const person = byId.get(recipient.id);
     if (!person?.email) continue;
     try {
+      const locale = await recipientLocale(recipient.id);
       await sendMatchEndedEmail({
         eventKey: `${room.id}-${Date.parse(input.endedAt)}-${recipient.id}`,
         to: person.email,
         name: person.full_name || person.email,
         audience: recipient.audience,
-        classroomTitle: title,
-        studentName,
-        tutorName,
+        classroomTitle: room.title || (locale === "en" ? `Classroom ${room.id}` : `교실 ${room.id}`),
+        studentName: studentName || (locale === "en" ? "your student" : "담당"),
+        tutorName: tutorName || (locale === "en" ? "your tutor" : "담당"),
         endedAt: input.endedAt,
         availableUntil: input.purgeAfter,
         cancelledLessons: input.cancelledLessons,
         portalUrl: new URL(recipient.path, input.origin).toString(),
+        locale,
       });
       sent += 1;
     } catch (mailError) {

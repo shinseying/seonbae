@@ -6,6 +6,7 @@ import {
   getDefaultZoomHostEmail,
   ZoomApiError,
 } from "../../../../utils/zoom/server";
+import { recipientLocale } from "../../../../utils/email/recipient-locale";
 import { sendConsultationScheduledEmail } from "../../../../utils/email/consultation-scheduled";
 
 export const dynamic = "force-dynamic";
@@ -88,11 +89,12 @@ export async function POST(request: NextRequest) {
   let contactName = "보호자";
   let contactEmail: string | null = null;
   let contactUserId: string | null = null;
+  let contactLocale: "ko" | "en" = "ko";
 
   if (Number.isInteger(requestId)) {
     const { data: inbound } = await auth.supabase
       .from("consultation_requests")
-      .select("id,user_id,name,email,zoom_meeting_number")
+      .select("id,user_id,name,email,language,zoom_meeting_number")
       .eq("id", requestId)
       .single();
     if (!inbound) {
@@ -104,6 +106,7 @@ export async function POST(request: NextRequest) {
     contactName = inbound.name || contactName;
     contactEmail = inbound.email;
     contactUserId = inbound.user_id;
+    contactLocale = inbound.language === "en" ? "en" : "ko";
   } else {
     const { data: parent } = await auth.supabase
       .from("profiles")
@@ -119,6 +122,7 @@ export async function POST(request: NextRequest) {
     contactName = parent.full_name?.trim() || contactName;
     contactEmail = parent.email;
     contactUserId = parent.id;
+    contactLocale = await recipientLocale(parent.id);
   }
 
   const hostEmail = getDefaultZoomHostEmail();
@@ -177,7 +181,7 @@ export async function POST(request: NextRequest) {
           name: contactName,
           email: contactEmail,
           source: "website",
-          language: "ko",
+          language: contactLocale,
         })
         .select(consultationSelect)
         .single();
@@ -208,6 +212,7 @@ export async function POST(request: NextRequest) {
         hasAccount: Boolean(contactUserId),
         portalUrl: `${request.nextUrl.origin}/portal`,
         signupUrl: `${request.nextUrl.origin}/login`,
+        locale: contactLocale,
       });
     } catch (sendError) {
       await auth.supabase

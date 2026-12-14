@@ -9,10 +9,12 @@ import GetMatched from '../get-matched.astro';
 import HowItWorks from '../how-it-works.astro';
 import MockExams from '../mock-exams.astro';
 import Pricing from '../pricing.astro';
+import Privacy from '../privacy.astro';
 import Resources from '../resources/index.astro';
 import ResourceArticle from '../resources/[article].astro';
 import Subjects from '../subjects/index.astro';
 import SubjectDetail from '../subjects/[subject].astro';
+import Terms from '../terms.astro';
 import Tutors from '../tutors.astro';
 import Verification from '../verification.astro';
 import NotFound from '../404.astro';
@@ -27,8 +29,10 @@ const staticPages = {
   'how-it-works': HowItWorks,
   'mock-exams': MockExams,
   pricing: Pricing,
+  privacy: Privacy,
   resources: Resources,
   subjects: Subjects,
+  terms: Terms,
   tutors: Tutors,
   verification: Verification,
   'not-found': NotFound,
@@ -50,8 +54,10 @@ export async function getStaticPaths() {
     { params: { path: 'how-it-works' }, props: { page: 'how-it-works' } },
     { params: { path: 'mock-exams' }, props: { page: 'mock-exams' } },
     { params: { path: 'pricing' }, props: { page: 'pricing' } },
+    { params: { path: 'privacy' }, props: { page: 'privacy' } },
     { params: { path: 'resources' }, props: { page: 'resources' } },
     { params: { path: 'subjects' }, props: { page: 'subjects' } },
+    { params: { path: 'terms' }, props: { page: 'terms' } },
     { params: { path: 'tutors' }, props: { page: 'tutors' } },
     { params: { path: 'verification' }, props: { page: 'verification' } },
     { params: { path: '404' }, props: { page: 'not-found' } },

@@ -6,6 +6,16 @@ import { sendAdminEventEmail } from "../../../../utils/email/admin-event";
 
 export const dynamic = "force-dynamic";
 
+// How the card fields read in the admin email.
+const FIELD_LABELS: Record<string, string> = {
+  availability: "가능 시간",
+  subject_scores: "과목별 점수",
+  bio: "소개(국문)",
+  bio_en: "소개(영문)",
+  video_url: "소개 영상",
+  languages: "수업 언어",
+};
+
 // Tutors no longer edit their card directly. They submit the change they want
 // and an admin applies it, so the public card and the registry never diverge.
 export async function POST(request: NextRequest) {
@@ -72,13 +82,13 @@ export async function POST(request: NextRequest) {
   try {
     await sendAdminEventEmail({
       eventKey: `card-${saved.id}-${Date.parse(updatedAt)}`,
-      eyebrow: "Seonbae tutor card",
+      eyebrow: "튜터 카드",
       heading: open ? "튜터 카드 변경 요청이 수정되었습니다." : "새 튜터 카드 변경 요청이 도착했습니다.",
       subject: `[선배 관리자] 카드 변경 요청 · ${profile.tutor_registry_id}`,
       rows: [
         ["튜터", profile.tutor_registry_id],
         ["요청 번호", String(saved.id)],
-        ["변경 항목", Object.keys(payload).join(", ") || "프로필 정보"],
+        ["변경 항목", Object.keys(payload).map((key) => FIELD_LABELS[key] || key).join(", ") || "프로필 정보"],
       ],
       ...(note ? { note: { title: "튜터 메모", body: note } } : {}),
       portalPath: "/admin/card-requests",

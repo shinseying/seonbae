@@ -1,0 +1,33 @@
+---
+import { PRIVACY_POLICY_VERSION } from '../../../utils/auth/legal';
+import LegalPage from '../components/legal/LegalPage.astro';
+import PrivacyEn from '../components/legal/PrivacyEn.astro';
+import PrivacyKo from '../components/legal/PrivacyKo.astro';
+import { localeFromPath } from '../i18n/locale';
+
+const Document = localeFromPath(Astro.url.pathname) === 'en' ? PrivacyEn : PrivacyKo;
+const sections: Array<[string, string, string]> = [
+  ['purpose', '1. Purposes, data, and retention', '1. 처리 목적·항목·보유 기간'],
+  ['consent', '2. Consent', '2. 수집·이용 동의'],
+  ['sharing', '3. Third party disclosure', '3. 제3자 제공'],
+  ['processors', '4. Processors and overseas transfers', '4. 처리위탁 및 국외 이전'],
+  ['destruction', '5. Deletion', '5. 파기'],
+  ['rights', '6. Your rights', '6. 정보주체의 권리'],
+  ['cookies', '7. Cookies and automatic collection', '7. 쿠키와 자동 수집'],
+  ['security', '8. Security measures', '8. 안전성 확보조치'],
+  ['children', '9. Children under 14', '9. 만 14세 미만 이용자'],
+  ['contact', '10. Privacy contact and remedies', '10. 보호 담당 및 권리구제'],
+  ['changes', '11. Policy changes', '11. 방침 변경'],
+];
+---
+<LegalPage
+  path="/privacy"
+  title="Privacy Policy"
+  titleKo="개인정보 처리방침"
+  version={PRIVACY_POLICY_VERSION}
+  copy="Seonbae collects only the information needed to provide accounts, lessons, and consultations. This policy explains in plain language how we use and protect information belonging to members and visitors."
+  copyKo="선배는 필요한 정보만 수집하고, 계정·수업·상담 제공에 필요한 범위에서 사용합니다. 이 방침은 회원과 방문자가 자신의 정보가 어떻게 처리되는지 쉽게 확인할 수 있도록 작성했습니다."
+  sections={sections}
+>
+  <Document />
+</LegalPage>

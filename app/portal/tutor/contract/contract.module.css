@@ -1,56 +1,56 @@
-.page { min-height: 100vh; padding: clamp(28px, 4vw, 58px); padding-left: calc(304px + clamp(28px, 4vw, 58px)); background: #f3f0e8; color: #193447; transition: padding-left .2s ease; }
-:global(.portal-shell-collapsed) .page { padding-left: calc(112px + clamp(28px, 4vw, 58px)); }
-.hero { max-width: 1120px; margin: 0 auto 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; padding: clamp(28px, 5vw, 54px); border-radius: 28px; background: #173d56; color: #f9f6ed; box-shadow: 0 20px 50px rgba(19,50,70,.12); }
+.page { min-height: 100vh; padding: clamp(28px, 4vw, 58px); background: #fbf7ef; color: #201e19; }
+.hero { max-width: 1120px; margin: 0 auto 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; padding: clamp(28px, 5vw, 54px); border-radius: 14px; background: #163a51; color: #f9f6ed; box-shadow: 0 20px 50px rgba(19,50,70,.12); }
 .hero p, .signingHeading p, .receiptHeading p, .documentHeading > p { margin: 0 0 10px; color: #efd895; font-size: .72rem; font-weight: 800; letter-spacing: .16em; }
+.signingHeading p, .receiptHeading p, .documentHeading > p { color: #c1663a; }
 .hero h1 { max-width: 17ch; margin: 0; color: inherit; font-size: clamp(2rem, 4vw, 3.7rem); line-height: 1.05; letter-spacing: -.045em; }
 .hero > div > span { display: block; margin-top: 18px; color: rgba(249,246,237,.68); }
-.hero aside { display: grid; grid-template-columns: auto auto; gap: 8px 18px; padding: 18px 20px; border: 1px solid rgba(255,255,255,.15); border-radius: 18px; background: rgba(255,255,255,.07); }
+.hero aside { display: grid; grid-template-columns: auto auto; gap: 8px 18px; padding: 18px 20px; border: 1px solid rgba(255,255,255,.15); border-radius: 14px; background: rgba(255,255,255,.07); }
 .hero aside span { color: rgba(249,246,237,.64); font-size: .78rem; }
 .hero aside b { font-size: .86rem; text-align: right; }
-.document { max-width: 1120px; margin: 0 auto; overflow: hidden; border: 1px solid #ded9cd; border-radius: 28px; background: #fffdf8; box-shadow: 0 18px 50px rgba(29,49,61,.08); }
+.document { max-width: 1120px; margin: 0 auto; overflow: hidden; border: 1px solid #ded9cd; border-radius: 14px; background: #fffdf7; box-shadow: 0 18px 50px rgba(29,49,61,.08); }
 .documentHeading { padding: clamp(32px, 6vw, 72px); border-bottom: 1px solid #ded9cd; text-align: center; }
-.documentHeading h2 { margin: 0; font-family: Georgia, "Gowun Batang", serif; font-size: clamp(2.5rem, 5vw, 4.5rem); letter-spacing: -.04em; }
-.documentHeading > span { display: block; max-width: 760px; margin: 24px auto 0; color: #606b72; line-height: 1.85; }
+.documentHeading h2 { margin: 0; font-family: "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif; font-size: clamp(2.5rem, 5vw, 4.5rem); letter-spacing: -.04em; }
+.documentHeading > span { display: block; max-width: 760px; margin: 24px auto 0; color: #565759; line-height: 1.85; }
 .clauses { columns: 2 360px; column-gap: clamp(36px, 6vw, 72px); padding: clamp(34px, 6vw, 72px); }
 .clauses article { break-inside: avoid; margin: 0 0 34px; }
 .clauses h3 { margin: 0 0 12px; font-size: 1.08rem; }
-.clauses p { margin: 0 0 8px; color: #3e4d56; font-size: .9rem; line-height: 1.78; }
+.clauses p { margin: 0 0 8px; color: #565759; font-size: .9rem; line-height: 1.78; }
 .companyBlock { margin: 0 clamp(28px, 6vw, 72px) clamp(34px, 6vw, 72px); display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid #d8d2c5; }
 .companyBlock div { display: grid; gap: 6px; padding: 20px 12px; }
-.companyBlock span { color: #788087; font-size: .76rem; }
-.signing, .receipt { margin: 0 clamp(20px, 5vw, 56px) clamp(36px, 6vw, 64px); padding: clamp(24px, 5vw, 48px); border-radius: 24px; background: #f0ede5; }
+.companyBlock span { color: #565759; font-size: .76rem; }
+.signing, .receipt { margin: 0 clamp(20px, 5vw, 56px) clamp(36px, 6vw, 64px); padding: clamp(24px, 5vw, 48px); border-radius: 14px; background: #f0ede5; }
 .signingHeading h2, .receiptHeading h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.35rem); }
-.signingHeading > span { display: block; margin-top: 10px; color: #68737a; }
+.signingHeading > span { display: block; margin-top: 10px; color: #565759; }
 .formGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 30px; }
-.formGrid label { display: grid; gap: 8px; color: #40505a; font-size: .83rem; font-weight: 750; }
-.formGrid input { min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid #cbc5b8; border-radius: 12px; background: #fffdf8; color: #1c3444; outline: none; }
-.formGrid input:focus { border-color: #173d56; box-shadow: 0 0 0 3px rgba(23,61,86,.12); }
-.formGrid input[readonly] { background: #e7e3da; color: #626c73; }
+.formGrid label { display: grid; gap: 8px; color: #565759; font-size: .83rem; font-weight: 750; }
+.formGrid input { min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid #cbc5b8; border-radius: 12px; background: #fffdf7; color: #1c3444; outline: none; }
+.formGrid input:focus { border-color: #163a51; box-shadow: 0 0 0 3px rgba(23,61,86,.12); }
+.formGrid input[readonly] { background: #e7e3da; color: #565759; }
 .fullField { grid-column: 1 / -1; }
 .canvasField { margin-top: 24px; }
 .canvasField > div { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; font-size: .84rem; font-weight: 750; }
 .canvasField button { padding: 6px 12px; border: 1px solid #bdb7aa; border-radius: 999px; background: transparent; cursor: pointer; }
-.canvasField canvas { display: block; width: 100%; height: 190px; border: 1px dashed #9fa6a8; border-radius: 16px; background: #fff; touch-action: none; cursor: crosshair; }
+.canvasField canvas { display: block; width: 100%; height: 190px; border: 1px dashed #9fa6a8; border-radius: 14px; background: #fff; touch-action: none; cursor: crosshair; }
 .acceptance { display: flex; gap: 12px; align-items: flex-start; margin-top: 24px; color: #2e424f; line-height: 1.55; }
-.acceptance input { flex: none; width: 21px; height: 21px; margin-top: 2px; accent-color: #173d56; }
-.auditNote { margin: 14px 0 0; color: #737b80; font-size: .78rem; line-height: 1.55; }
+.acceptance input { flex: none; width: 21px; height: 21px; margin-top: 2px; accent-color: #163a51; }
+.auditNote { margin: 14px 0 0; color: #565759; font-size: .78rem; line-height: 1.55; }
 .message { margin: 16px 0 0; padding: 12px 14px; border-radius: 12px; background: #fff1ef; color: #a6342c; }
-.submit { width: 100%; min-height: 54px; margin-top: 22px; border: 0; border-radius: 999px; background: #173d56; color: #fff; font-weight: 800; cursor: pointer; }
+.submit { width: 100%; min-height: 54px; margin-top: 22px; border: 0; border-radius: 999px; background: #163a51; color: #fff; font-weight: 800; cursor: pointer; }
 .submit:disabled { opacity: .5; cursor: not-allowed; }
 .receiptHeading { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
-.receiptHeading button { min-height: 44px; padding: 0 16px; border: 1px solid #173d56; border-radius: 999px; background: transparent; color: #173d56; font-weight: 750; cursor: pointer; }
+.receiptHeading button { min-height: 44px; padding: 0 16px; border: 1px solid #163a51; border-radius: 999px; background: transparent; color: #163a51; font-weight: 750; cursor: pointer; }
 .receipt dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 28px 0; border-top: 1px solid #cbc5b8; }
 .receipt dl div { padding: 16px 4px; border-bottom: 1px solid #cbc5b8; }
-.receipt dt { color: #778087; font-size: .74rem; }
+.receipt dt { color: #565759; font-size: .74rem; }
 .receipt dd { margin: 5px 0 0; overflow-wrap: anywhere; font-weight: 750; }
 .signatureImage { width: min(100%, 520px); max-height: 180px; object-fit: contain; border: 1px solid #cbc5b8; border-radius: 14px; background: #fff; }
-.hash, .documentFooter { color: #788087; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .7rem; line-height: 1.65; overflow-wrap: anywhere; }
+.hash, .documentFooter { color: #565759; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .7rem; line-height: 1.65; overflow-wrap: anywhere; }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem; }
 .documentFooter { padding: 24px clamp(28px, 6vw, 72px); border-top: 1px solid #ded9cd; }
 .documentFooter p { margin: 0; }
 .documentFooter p + p { margin-top: 4px; }
-@media (max-width: 900px) { .page, :global(.portal-shell-collapsed) .page { padding: 92px clamp(12px, 4vw, 32px) 32px; } .hero { grid-template-columns: 1fr; } .hero aside { width: fit-content; } }
-@media (max-width: 620px) { .page { padding-inline: 12px; } .hero, .document { border-radius: 20px; } .companyBlock, .formGrid, .receipt dl { grid-template-columns: 1fr; } .fullField { grid-column: auto; } .receiptHeading { flex-direction: column; } .canvasField canvas { height: 150px; } }
+@media (max-width: 900px) { .page { padding: 32px clamp(12px, 4vw, 32px); } .hero { grid-template-columns: 1fr; } .hero aside { width: fit-content; } }
+@media (max-width: 620px) { .page { padding-inline: 12px; } .hero, .document { border-radius: 14px; } .companyBlock, .formGrid, .receipt dl { grid-template-columns: 1fr; } .fullField { grid-column: auto; } .receiptHeading { flex-direction: column; } .canvasField canvas { height: 150px; } }
 @media print { .page { margin: 0; padding: 0; background: #fff; } .hero, .signing { display: none !important; } .document { border: 0; box-shadow: none; } .receiptHeading button { display: none; } }
 
 /* Date of birth: the native picker stays (it is accessible and works on
@@ -64,7 +64,7 @@
   letter-spacing: .01em;
   cursor: pointer;
 }
-.dateField input[type="date"][data-empty="true"] { color: #9aa3ab; }
+.dateField input[type="date"][data-empty="true"] { color: #565759; }
 .dateField input[type="date"]::-webkit-datetime-edit { padding: 0; }
 .dateField input[type="date"]::-webkit-datetime-edit-fields-wrapper { padding: 0; }
 .dateField input[type="date"]::-webkit-inner-spin-button,

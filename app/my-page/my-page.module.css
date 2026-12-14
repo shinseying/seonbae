@@ -1,17 +1,17 @@
 .page {
-  --navy: #0c1d3c;
-  --blue: #102a59;
-  --paper: #f5f1e8;
-  --card: #fffdf8;
-  --line: rgba(16, 42, 89, 0.15);
-  --red: #c23a32;
-  --muted: #747a86;
+  --navy: #15303f;
+  --blue: #163a51;
+  --paper: #fbf7ef;
+  --card: #fffdf7;
+  --line: rgba(19,24,27, 0.15);
+  --red: #c1663a;
+  --muted: #565759;
   min-height: 100vh;
   background:
-    radial-gradient(860px 420px at 84% -8%, rgba(194, 58, 50, 0.1), transparent 60%),
+    radial-gradient(860px 420px at 84% -8%, rgba(193,102,58, 0.1), transparent 60%),
     var(--paper);
-  color: #17223a;
-  font-family: "Pretendard", "Noto Sans KR", sans-serif;
+  color: #201e19;
+  font-family: "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
 }
 
 .header {
@@ -47,7 +47,7 @@
 
 .brand b {
   display: block;
-  font-family: "Gowun Batang", serif;
+  font-family: "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
   font-size: 1.35rem;
   color: var(--blue);
 }
@@ -55,7 +55,7 @@
 .brand small {
   display: block;
   margin-top: 2px;
-  font: 700 0.58rem "Courier Prime", monospace;
+  font: 700 0.58rem "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
   letter-spacing: 0.15em;
   color: var(--muted);
 }
@@ -95,8 +95,8 @@
   padding: 22px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 22px;
-  box-shadow: 0 20px 45px -34px rgba(12, 29, 60, 0.5);
+  border-radius: 14px;
+  box-shadow: 0 20px 45px -34px rgba(10,26,47, 0.5);
 }
 
 .identity {
@@ -111,10 +111,10 @@
   flex: none;
   display: grid;
   place-items: center;
-  border-radius: 15px;
+  border-radius: 14px;
   background: var(--blue);
   color: #fff;
-  font-family: "Gowun Batang", serif;
+  font-family: "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
   font-weight: 700;
 }
 
@@ -161,7 +161,7 @@
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: #536078;
+  color: #565759;
   font-size: 0.76rem;
   font-weight: 700;
   text-align: left;
@@ -170,7 +170,7 @@
 
 .sidebar > nav a:hover,
 .sidebar > nav button:hover {
-  background: rgba(16, 42, 89, 0.07);
+  background: rgba(19,24,27, 0.07);
   color: var(--blue);
 }
 
@@ -181,10 +181,10 @@
 .intro {
   padding: clamp(30px, 4vw, 46px);
   overflow: hidden;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #0c1d3c, #17366c);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #15303f, #163a51);
   color: #fff;
-  box-shadow: 0 26px 58px -36px rgba(12, 29, 60, 0.65);
+  box-shadow: 0 26px 58px -36px rgba(10,26,47, 0.65);
 }
 
 .intro p,
@@ -192,13 +192,13 @@
 .danger > div > p {
   margin: 0 0 7px;
   color: #e99b94;
-  font: 700 0.62rem "Courier Prime", monospace;
+  font: 700 0.62rem "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
   letter-spacing: 0.14em;
 }
 
 .intro h1 {
   margin: 0 0 8px;
-  font-family: "Gowun Batang", serif;
+  font-family: "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
   font-size: clamp(2.5rem, 5vw, 4.7rem);
   letter-spacing: -0.06em;
 }
@@ -214,8 +214,8 @@
   scroll-margin-top: 22px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 22px;
-  box-shadow: 0 18px 40px -32px rgba(12, 29, 60, 0.4);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -32px rgba(10,26,47, 0.4);
 }
 
 .sectionHeading {
@@ -232,7 +232,7 @@
   border: 1px solid var(--line);
   border-radius: 50%;
   color: var(--red);
-  font: 700 0.64rem "Courier Prime", monospace;
+  font: 700 0.64rem "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
 }
 
 .sectionHeading p {
@@ -243,7 +243,7 @@
 .sectionHeading h2 {
   margin: 0;
   color: var(--blue);
-  font-family: "Gowun Batang", serif;
+  font-family: "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
   font-size: 1.35rem;
 }
 
@@ -254,7 +254,7 @@
   margin: 20px 0 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 15px;
+  border-radius: 14px;
   background: var(--line);
 }
 
@@ -297,7 +297,7 @@
 }
 
 .policyGrid a:hover {
-  border-color: rgba(16, 42, 89, 0.34);
+  border-color: rgba(19,24,27, 0.34);
   transform: translateY(-1px);
 }
 
@@ -366,7 +366,7 @@
   height: 34px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 4px 12px rgba(12, 29, 60, 0.16);
+  box-shadow: 0 4px 12px rgba(10,26,47, 0.16);
   transition: transform 0.22s ease;
 }
 
@@ -395,15 +395,15 @@
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(280px, 1.1fr);
   gap: 26px;
-  border: 1px solid rgba(194, 58, 50, 0.28);
-  border-radius: 16px;
-  background: rgba(194, 58, 50, 0.035);
+  border: 1px solid rgba(193,102,58, 0.28);
+  border-radius: 14px;
+  background: rgba(193,102,58, 0.035);
 }
 
 .danger h3 {
   margin: 0 0 9px;
   color: #9e2e28;
-  font-family: "Gowun Batang", serif;
+  font-family: "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
   font-size: 1.15rem;
 }
 
@@ -540,7 +540,7 @@
 
   .intro,
   .section {
-    border-radius: 18px;
+    border-radius: 14px;
   }
 
   .infoGrid,
@@ -557,3 +557,6 @@
 .page{--navy:#15303f;--blue:#163a51;--paper:#fbf7ef;--card:#fffdf7;--line:rgba(19,24,27,.11);--red:#c1663a;--gold:#d6a02b;--sage:#edf2ea;--honey:#fbeed8;--muted:#626662;min-height:100dvh;background:radial-gradient(ellipse 46rem 32rem at 106% 0%,rgba(114,149,117,.13),transparent 68%),var(--paper);color:#201e19;font-family:"Hanken Grotesk","Pretendard",system-ui,sans-serif}.header{min-height:76px;background:rgba(251,247,239,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.brand img{width:38px;height:38px;border-radius:0;object-fit:contain}.brand b{color:#201e19;font-family:inherit;font-size:1.25rem;font-weight:800;letter-spacing:-.035em}.brand small{font-family:inherit}.header nav a,.header nav button{min-height:42px;height:auto;border-radius:7px;background:transparent}.shell{width:min(100% - clamp(28px,6vw,72px),1240px);grid-template-columns:244px minmax(0,1fr);gap:20px}.sidebar,.section{border-radius:11px;box-shadow:0 18px 44px -34px rgba(21,48,63,.42)}.avatar{border-radius:50%;background:var(--honey);color:var(--blue);font-family:inherit}.identity strong{color:#201e19}.sidebar>nav a,.sidebar>nav button{border-radius:7px}.sidebar>nav a:hover,.sidebar>nav button:hover{background:var(--sage)}.intro{position:relative;border:1px solid var(--line);border-radius:11px;background:var(--card);color:#201e19;box-shadow:none}.intro::after{content:"";position:absolute;right:5%;top:-35%;width:210px;height:210px;border-radius:50%;background:var(--sage)}.intro p{position:relative;z-index:1;color:var(--red);font-family:inherit}.intro h1{position:relative;z-index:1;color:#201e19;font-family:inherit;font-weight:800;line-height:.98}.intro span{position:relative;z-index:1;color:var(--muted)}.sectionHeading>span{border-radius:7px;color:var(--blue);font-family:inherit}.sectionHeading p,.danger>div>p{font-family:inherit}.sectionHeading h2,.infoGrid dd,.policyGrid b,.settingRow b{color:#201e19;font-family:inherit}.infoGrid{border-radius:8px}.policyGrid a{border-radius:8px}.switch{border-radius:8px;background:var(--sage)}.switch span{border-radius:5px}.switch[aria-checked=true]{background:var(--blue)}.danger{border-radius:9px}.danger h3{font-family:inherit}.danger input,.deleteButton{border-radius:7px}.page a:focus-visible,.page button:focus-visible,.page input:focus-visible{outline:3px solid rgba(214,160,43,.55);outline-offset:2px}
 :global(html[data-theme="dark"]) .page{--paper:#111b22;--card:#17262e;--line:rgba(240,238,235,.16);--blue:#d5e6ef;--sage:#24382e;--honey:#3b3423;--muted:#bdc5c4;background:var(--paper);color:#f3f0ea;font-family:"Hanken Grotesk","Pretendard",sans-serif}:global(html[data-theme="dark"]) .header{background:rgba(17,27,34,.95)}:global(html[data-theme="dark"]) .brand b,:global(html[data-theme="dark"]) .intro h1,:global(html[data-theme="dark"]) .identity strong,:global(html[data-theme="dark"]) .sectionHeading h2,:global(html[data-theme="dark"]) .infoGrid dd,:global(html[data-theme="dark"]) .policyGrid b,:global(html[data-theme="dark"]) .settingRow b{color:#f3f0ea}:global(html[data-theme="dark"]) .intro,:global(html[data-theme="dark"]) .sidebar,:global(html[data-theme="dark"]) .section{background:var(--card)}:global(html[data-theme="dark"]) .intro::after{background:var(--sage)}
 @media(max-width:620px){.intro,.section{border-radius:10px}.intro::after{right:-80px}.header nav button{min-width:44px}}
+
+/* An odd last entry fills its row instead of leaving a grey cell. */
+.infoGrid div:last-child:nth-child(odd){grid-column:1/-1}

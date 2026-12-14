@@ -1,18 +1,18 @@
 .page {
-  --navy: #09192f;
-  --blue: #132a4b;
-  --paper: #f4f0e7;
-  --card: #fffdf8;
-  --line: rgba(19, 42, 75, 0.15);
-  --red: #b63b34;
+  --navy: #15303f;
+  --blue: #163a51;
+  --paper: #fbf7ef;
+  --card: #fffdf7;
+  --line: rgba(19,24,27, 0.15);
+  --red: #c1663a;
   --red-soft: #f4e2df;
-  --muted: #687181;
+  --muted: #565759;
   min-height: 100dvh;
   background:
-    radial-gradient(760px 360px at 94% -4%, rgba(182, 59, 52, 0.1), transparent 64%),
+    radial-gradient(760px 360px at 94% -4%, rgba(193,102,58, 0.1), transparent 64%),
     var(--paper);
-  color: #17223a;
-  font-family: "Pretendard", "Noto Sans KR", sans-serif;
+  color: #201e19;
+  font-family: "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
 }
 
 .shell {
@@ -32,14 +32,14 @@
 .reportSummary > span {
   margin: 0 0 8px;
   color: var(--red);
-  font: 800 0.67rem "Courier Prime", monospace;
+  font: 800 0.67rem "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
   letter-spacing: 0.12em;
 }
 
 .pageHeading h1 {
   margin: 0 0 12px;
   color: var(--blue);
-  font: 700 clamp(2.25rem, 4.8vw, 4.4rem) / 1.08 "Gowun Batang", "Noto Serif KR", serif;
+  font: 700 clamp(2.25rem, 4.8vw, 4.4rem) / 1.08 "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
   letter-spacing: -0.055em;
 }
 
@@ -60,9 +60,9 @@
 .panel {
   padding: clamp(22px, 3vw, 32px);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 14px;
   background: var(--card);
-  box-shadow: 0 20px 54px -42px rgba(9, 25, 47, 0.55);
+  box-shadow: 0 20px 54px -42px rgba(21,48,63, 0.55);
 }
 
 .sectionHeading {
@@ -72,7 +72,7 @@
 .sectionHeading h2 {
   margin: 0;
   color: var(--blue);
-  font: 700 1.48rem / 1.25 "Gowun Batang", "Noto Serif KR", serif;
+  font: 700 1.48rem / 1.25 "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
   letter-spacing: -0.035em;
 }
 
@@ -100,7 +100,7 @@
   border-radius: 12px;
   background: var(--blue);
   color: #fff;
-  font-family: "Gowun Batang", serif;
+  font-family: "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
   font-weight: 700;
 }
 
@@ -147,7 +147,7 @@
   grid-column: 1 / -1;
   width: 100%;
   margin-bottom: 8px;
-  color: #414b5d;
+  color: #565759;
   font-size: 0.7rem;
   font-weight: 800;
 }
@@ -167,12 +167,12 @@
 
 .methodChoice label:hover {
   transform: translateY(-1px);
-  border-color: rgba(19, 42, 75, 0.4);
+  border-color: rgba(19,24,27, 0.4);
 }
 
 .methodChoice label[data-selected="true"] {
   border-color: var(--red);
-  box-shadow: 0 0 0 3px rgba(182, 59, 52, 0.1);
+  box-shadow: 0 0 0 3px rgba(193,102,58, 0.1);
 }
 
 .methodChoice label[data-disabled="true"] {
@@ -213,11 +213,11 @@
 .monthSelect select {
   width: 100%;
   min-height: 52px;
-  border: 1px solid rgba(19, 42, 75, 0.22);
+  border: 1px solid rgba(19,24,27, 0.22);
   border-radius: 10px;
   outline: 0;
   background: #fff;
-  color: #17223a;
+  color: #201e19;
   font: inherit;
 }
 
@@ -226,13 +226,13 @@
 }
 
 .field input::placeholder {
-  color: #7b8390;
+  color: #565759;
 }
 
 .field input:focus,
 .monthSelect select:focus {
   border-color: var(--red);
-  box-shadow: 0 0 0 4px rgba(182, 59, 52, 0.11);
+  box-shadow: 0 0 0 4px rgba(193,102,58, 0.11);
 }
 
 .field > small {
@@ -244,7 +244,7 @@
 
 .otpInput {
   text-align: center;
-  font-family: "Courier Prime", monospace !important;
+  font-family: "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif !important;
   font-size: 1.45rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.35em;
@@ -338,7 +338,7 @@
 
 .emptyState strong {
   color: var(--blue);
-  font: 700 1.05rem "Gowun Batang", serif;
+  font: 700 1.05rem "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
 }
 
 .emptyState p {
@@ -371,7 +371,7 @@
 
 .successState strong {
   color: var(--blue);
-  font: 700 1.25rem "Gowun Batang", serif;
+  font: 700 1.25rem "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
 }
 
 .successState p {
@@ -393,9 +393,9 @@
   width: 116px;
   height: 116px;
   place-items: center;
-  border-radius: 24px;
+  border-radius: 14px;
   background: var(--navy);
-  box-shadow: 0 24px 44px -28px rgba(9, 25, 47, 0.72);
+  box-shadow: 0 24px 44px -28px rgba(21,48,63, 0.72);
 }
 
 .lockMark span {
@@ -422,7 +422,7 @@
 .gateCopy h2 {
   margin: 0 0 13px;
   color: var(--blue);
-  font: 700 clamp(1.8rem, 3vw, 2.7rem) / 1.18 "Gowun Batang", serif;
+  font: 700 clamp(1.8rem, 3vw, 2.7rem) / 1.18 "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
   letter-spacing: -0.045em;
 }
 
@@ -620,7 +620,7 @@
   position: sticky;
   top: 18px;
   padding: 26px;
-  border-radius: 16px;
+  border-radius: 14px;
   background: var(--navy);
   color: #fff;
 }
@@ -632,7 +632,7 @@
 .reportSummary strong {
   display: block;
   margin: 10px 0;
-  font: 700 3.4rem "Gowun Batang", serif;
+  font: 700 3.4rem "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
 }
 
 .reportSummary p {
@@ -650,7 +650,7 @@
 .reportCard {
   padding: clamp(20px, 3vw, 28px);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 14px;
   background: var(--card);
 }
 
@@ -670,7 +670,7 @@
 .reportCard h2 {
   margin: 8px 0 0;
   color: var(--blue);
-  font: 700 1.25rem "Gowun Batang", serif;
+  font: 700 1.25rem "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
 }
 
 .reportCard header > span {
@@ -724,7 +724,7 @@
 
 .reportBody p {
   margin: 8px 0 0;
-  color: #566173;
+  color: #565759;
   font-size: 0.72rem;
   line-height: 1.75;
   white-space: pre-wrap;
@@ -735,19 +735,19 @@
   min-height: 100dvh;
   place-items: center;
   padding: 24px;
-  background: var(--paper, #f4f0e7);
-  color: #17223a;
-  font-family: "Pretendard", "Noto Sans KR", sans-serif;
+  background: var(--paper, #fbf7ef);
+  color: #201e19;
+  font-family: "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
 }
 
 .confirmCard {
   width: min(100%, 520px);
   padding: 40px;
-  border: 1px solid rgba(19, 42, 75, 0.15);
-  border-radius: 16px;
-  background: #fffdf8;
+  border: 1px solid rgba(19,24,27, 0.15);
+  border-radius: 14px;
+  background: #fffdf7;
   text-align: center;
-  box-shadow: 0 24px 60px -42px rgba(9, 25, 47, 0.62);
+  box-shadow: 0 24px 60px -42px rgba(21,48,63, 0.62);
 }
 
 .confirmCard img {
@@ -759,20 +759,20 @@
 
 .confirmCard > span {
   display: block;
-  color: #b63b34;
-  font: 800 0.68rem "Courier Prime", monospace;
+  color: #c1663a;
+  font: 800 0.68rem "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
   letter-spacing: 0.12em;
 }
 
 .confirmCard h1 {
   margin: 12px 0;
-  color: #132a4b;
-  font: 700 1.6rem / 1.4 "Gowun Batang", serif;
+  color: #163a51;
+  font: 700 1.6rem / 1.4 "Hanken Grotesk","Pretendard","Noto Sans KR",sans-serif;
 }
 
 .confirmCard p {
   margin: 0;
-  color: #687181;
+  color: #565759;
   font-size: 0.74rem;
   line-height: 1.7;
 }
@@ -784,7 +784,7 @@
   margin-top: 20px;
   border-radius: 10px;
   padding: 0 18px;
-  background: #132a4b;
+  background: #163a51;
   color: #fff;
   font-size: 0.72rem;
   font-weight: 800;
@@ -797,7 +797,7 @@
 .field input:focus-visible,
 .monthSelect select:focus-visible,
 .confirmCard a:focus-visible {
-  outline: 3px solid rgba(182, 59, 52, 0.4);
+  outline: 3px solid rgba(193,102,58, 0.4);
   outline-offset: 2px;
 }
 

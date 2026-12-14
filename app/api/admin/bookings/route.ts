@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "../../../../utils/supabase/admin";
 import { createClient } from "../../../../utils/supabase/server";
+import { recipientLocale } from "../../../../utils/email/recipient-locale";
 import { sendBookingEmail } from "../../../../utils/email/booking";
 
 export const dynamic = "force-dynamic";
@@ -45,7 +46,7 @@ export async function POST(request: NextRequest) {
 
   const [{ data: tutor }, { data: tutorProfile }] = await Promise.all([
     admin.from("tutors").select("name").eq("registry_id", booking.tutor_registry_id).maybeSingle(),
-    admin.from("profiles").select("email").eq("tutor_registry_id", booking.tutor_registry_id).maybeSingle(),
+    admin.from("profiles").select("id,email").eq("tutor_registry_id", booking.tutor_registry_id).maybeSingle(),
   ]);
   if (!tutorProfile?.email) return error("튜터 이메일을 찾지 못했습니다. 튜터 계정을 먼저 연결해 주세요.", 409);
 
@@ -63,6 +64,7 @@ export async function POST(request: NextRequest) {
       note: booking.note,
       portalUrl: `${request.nextUrl.origin}/portal/tutor`,
       purpose: "tutor",
+      locale: await recipientLocale(tutorProfile.id),
     });
   } catch (sendError) {
     // The provider's own wording is not useful to an admin; the detail goes to

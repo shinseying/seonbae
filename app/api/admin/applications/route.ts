@@ -7,6 +7,7 @@ import { collectApplicationDocumentPaths } from "../../../../utils/tutors/applic
 import { registryRowFromApplication } from "../../../../utils/tutors/from-application";
 import { parseTutorCardChoice } from "../../../../utils/tutors/provisioning";
 import { createTutorRegistryId } from "../../../../utils/tutors/registry-id";
+import { recipientLocale } from "../../../../utils/email/recipient-locale";
 import { sendApplicationNeedsInfoEmail } from "../../../../utils/email/application-needs-info";
 
 export const dynamic = "force-dynamic";
@@ -216,6 +217,7 @@ export async function PATCH(request: NextRequest) {
         name: application.full_name || application.email,
         note,
         portalUrl: new URL("/login", request.nextUrl.origin).toString(),
+        locale: await recipientLocale(application.user_id),
       });
     } catch (mailError) {
       notificationError = mailError instanceof Error ? mailError.message.slice(0, 300) : "Email failed";
@@ -309,7 +311,7 @@ async function sendNeedsInfoAgain(admin: ReturnType<typeof createAdminClient>, i
   if (!Number.isInteger(id)) return jsonError("심사 번호를 확인해 주세요.", 400);
   const { data: application } = await admin
     .from("account_creation_requests")
-    .select("id,email,full_name,status,review_note,reviewed_at")
+    .select("id,user_id,email,full_name,status,review_note,reviewed_at")
     .eq("id", id)
     .maybeSingle();
   if (!application || application.status !== "needs_info") return jsonError("보완 요청 상태인 신청이 아닙니다.", 409);
@@ -322,6 +324,7 @@ async function sendNeedsInfoAgain(admin: ReturnType<typeof createAdminClient>, i
       name: application.full_name || application.email,
       note: application.review_note,
       portalUrl: new URL("/login", origin).toString(),
+      locale: await recipientLocale(application.user_id),
     });
   } catch (mailError) {
     console.error("[application needs-info email]", { id, error: mailError instanceof Error ? mailError.message.slice(0, 300) : "Email failed" });

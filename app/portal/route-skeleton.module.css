@@ -26,7 +26,7 @@
 .label{width:120px;height:11px}
 .field{height:46px;border-radius:9px}
 
-.stage{height:min(52vh,420px);border-radius:16px;margin-top:26px}
+.stage{height:min(52vh,420px);border-radius:14px;margin-top:26px}
 
 @keyframes routeShimmer{to{background-position:-220% 0}}
 

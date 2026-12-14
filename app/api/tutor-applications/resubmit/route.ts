@@ -140,7 +140,7 @@ export async function POST(request: NextRequest) {
   try {
     await sendAdminEventEmail({
       eventKey: `application-resubmitted-${application.id}-${Date.parse(now)}`,
-      eyebrow: "Admissions",
+      eyebrow: "가입 심사",
       heading: "보완 서류가 제출되었습니다.",
       subject: `[선배] 보완 서류 제출 · ${application.full_name || application.email}`,
       rows: [

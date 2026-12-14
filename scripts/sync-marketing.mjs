@@ -15,7 +15,7 @@ for (const entry of ["_astro", "fonts", "images"]) {
   await cp(resolve(dist, entry), destination, { recursive: true });
 }
 
-for (const entry of ["favicon.png", "favicon.ico", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "og-image.png", "site.webmanifest", "hero.jpg",
+for (const entry of ["favicon.png", "favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "og-image.png", "hero.jpg",
   "hero-1-sm.jpg", "hero-1.jpg", "hero-1-lg.jpg",
   "hero-2-sm.jpg", "hero-2.jpg", "hero-2-lg.jpg",
   "hero-3-sm.jpg", "hero-3.jpg", "hero-3-lg.jpg",

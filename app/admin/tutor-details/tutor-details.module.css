@@ -265,7 +265,7 @@
 .hashes span { color: #bbc6c1; font-size: .59rem; font-weight: 750; }
 .hashes code { min-width: 0; overflow-wrap: anywhere; color: #fff; font-size: .58rem; line-height: 1.5; }
 
-.contractDocument { max-width: 900px; margin: 0 auto; padding: clamp(20px, 4vw, 44px); border: 1px solid var(--line); border-radius: 7px; background: #fffdfa; color: #252723; }
+.contractDocument { max-width: 900px; margin: 0 auto; padding: clamp(20px, 4vw, 44px); border: 1px solid var(--line); border-radius: 7px; background: #fffdf7; color: #252723; }
 .contractDocument > header { padding-bottom: 22px; border-bottom: 2px solid #273d49; text-align: center; }
 .contractDocument > header small { color: #8a5c3d; font-size: .57rem; font-weight: 850; letter-spacing: .1em; }
 .contractDocument > header h3 { margin: 9px 0 12px; font-size: 1.45rem; }

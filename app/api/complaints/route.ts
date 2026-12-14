@@ -4,6 +4,8 @@ import { sendAdminEventEmail } from "../../../utils/email/admin-event";
 
 export const dynamic = "force-dynamic";
 
+const ROLE_LABELS: Record<string, string> = { student: "학생", parent: "보호자", tutor: "튜터", admin: "관리자" };
+
 // A signed-in user (typically a parent) files a complaint. It lands in the
 // admin portal via the complaints table; RLS scopes reads to author + admin.
 export async function POST(request: NextRequest) {
@@ -43,13 +45,13 @@ export async function POST(request: NextRequest) {
   try {
     await sendAdminEventEmail({
       eventKey: `complaint-${complaint.id}`,
-      eyebrow: "Seonbae support",
+      eyebrow: "컴플레인",
       heading: "새 컴플레인이 접수되었습니다.",
       subject: `[선배 관리자] 새 컴플레인 · ${profile?.full_name || profile?.email || "회원"}`,
       rows: [
         ["접수 번호", String(complaint.id)],
         ["작성자", profile?.full_name || profile?.email || "회원"],
-        ["계정 유형", profile?.role || "회원"],
+        ["계정 유형", ROLE_LABELS[profile?.role ?? ""] || "회원"],
       ],
       note: { title: "내용", body: text },
       portalPath: "/admin/complaints",

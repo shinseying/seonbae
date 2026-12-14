@@ -52,7 +52,7 @@ export async function sendConsultationRequestEmail(input: ConsultationEmail) {
 
 function consultationHtml(input: ConsultationEmail) {
   return emailShell({
-    eyebrow: "Seonbae consultation",
+    eyebrow: "상담 신청",
     heading: "새 상담 신청이 접수되었습니다.",
     body: detailTable([
       ["신청 번호", String(input.requestId)],

@@ -98,7 +98,7 @@ export async function PUT(request: NextRequest) {
   try {
     await sendAdminEventEmail({
       eventKey: `classroom-slot-${saved.id}-${Date.parse(row.updated_at)}`,
-      eyebrow: "Seonbae classrooms",
+      eyebrow: "교실",
       heading: open ? "추가 교실 요청이 수정되었습니다." : "새 추가 교실 요청이 도착했습니다.",
       subject: `[선배 관리자] 추가 교실 요청 · ${auth.registryId}`,
       rows: [["튜터", auth.registryId], ["요청 번호", String(saved.id)]],
