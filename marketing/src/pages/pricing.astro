@@ -40,13 +40,13 @@ const neverCharged = [
   ['Registration or sign-up fees', '등록비·가입비'],
   ['Matching or placement fees', '매칭비·배정비'],
   ['Lesson packages bought up front', '선결제 수업 패키지'],
-  ['Rescheduling requested 24 hours ahead', '24시간 전에 요청한 보충·이월'],
+  ['Rescheduling requested 24 hours ahead', '24시간 전에 요청한 일정 변경'],
   ['A minimum term or contract', '최소 이용 기간·장기 계약'],
 ];
 
 const faqs = [
   { q: 'How does billing work?', qKo: '결제는 어떻게 하나요?', a: 'The Long Term Plan, for lessons of a month or more, is billed once per month. The Short Term Plan, for lessons under a month, is paid in one go.', aKo: '장기 과외 전용인 정기결제의 경우에는 월 단위로 이루어지는 반면, 단기 과외 위주인 비정기결제의 경우에는 일시불로 결제가 이루어집니다.' },
-  { q: 'Can I cancel a lesson?', qKo: '수업을 취소할 수 있나요?', a: 'Yes. If you cancel at least 24 hours before the scheduled lesson, you can choose to reschedule the lesson or carry it over to the following month. Cancellations made less than 24 hours in advance, as well as no-shows, are treated as completed lessons. Refunds follow the refund policy in our Terms of Service.', aKo: '네. 정규 수업 시간 24시간 전까지 취소하면 보충 또는 다음 달 이월 중에서 선택할 수 있습니다. 24시간 이내 취소나 결석은 수업이 진행된 것으로 간주됩니다. 환불은 이용약관의 환불 정책에 따릅니다.' },
+  { q: 'Can I cancel a lesson?', qKo: '수업을 취소할 수 있나요?', a: 'Yes. If you ask at least 24 hours before the scheduled lesson, you can reschedule it with your tutor at no extra cost. If you cancel less than 24 hours in advance or miss the lesson without notice, the fee for that lesson is in principle not refunded. This does not limit refunds for your remaining lessons. See the refund policy in our Terms of Service.', aKo: '네. 수업 시작 24시간 전까지 요청하면 튜터와 협의해 추가 비용 없이 일정을 변경할 수 있습니다. 24시간 이내에 취소하거나 사전 연락 없이 결석하면 원칙적으로 해당 회차 수업료는 환불되지 않습니다. 나머지 미진행 수업의 환불은 제한되지 않습니다. 자세한 기준은 이용약관의 환불 정책을 확인해 주세요.' },
   { q: 'What if the tutor is not the right fit?', qKo: '선배와 잘 맞지 않으면 어떻게 하나요?', a: 'Your first lesson comes with a rematch guarantee, no questions asked. If a lesson falls short because of us, we re-teach it or refund it.', aKo: '첫 수업은 이유를 묻지 않는 재매칭을 보장합니다. 저희 책임으로 수업이 기준에 못 미치면 다시 수업하거나 환불합니다.' },
   { q: 'How are tutors matched?', qKo: '선배는 어떻게 매칭하나요?', a: 'A person reviews the student’s subject, level, goals, and availability, then chooses a verified tutor who fits. You see their real results before the first lesson.', aKo: '입력한 과목, 목표, 가능한 시간을 담당자가 직접 확인해 잘 맞는 검증된 선배와 매칭합니다. 첫 수업 전에 실제 성적도 확인할 수 있습니다.' },
   { q: 'Do prices change by subject?', qKo: '과목마다 요금이 다른가요?', a: 'Yes. Each subject has its own hourly price, from ' + won(FLOOR) + ' to ' + won(CEILING) + '. The rate reflects the subject and its level of difficulty, so a rematch stays within the same subject.', aKo: `네. 난이도에 따라 과목별 시간당 요금은 ${won(FLOOR)}부터 ${won(CEILING)}까지입니다. 재매칭은 같은 과목의 선배로 진행됩니다.` },
