@@ -38,7 +38,7 @@ export const TUTOR_CONTRACT_CLAUSES: TutorContractClause[] = [
 
 export const TUTOR_CONTRACT_COMPANY = {
   legalName: "주식회사 선배",
-  representative: "이윤재",
+  representative: "오병국",
   address: "인천광역시 연수구 송도동",
 };
 

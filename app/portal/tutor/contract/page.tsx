@@ -35,7 +35,7 @@ export default async function TutorContractPage() {
   const admin = createAdminClient();
   const { data: signed } = await admin
     .from("tutor_contract_signatures")
-    .select("id,contract_version,contract_hash,signer_name,signer_birth_date,signer_phone,signer_affiliation,signer_email,signature_path,signature_sha256,signed_at")
+    .select("id,contract_version,contract_hash,contract_snapshot,signer_name,signer_birth_date,signer_phone,signer_affiliation,signer_email,signature_path,signature_sha256,signed_at")
     .eq("tutor_id", user.id)
     .eq("contract_version", TUTOR_CONTRACT_VERSION)
     .maybeSingle();
@@ -75,6 +75,8 @@ export default async function TutorContractPage() {
       id: signed.id,
       version: signed.contract_version,
       contractHash: signed.contract_hash,
+      // A signed contract keeps the representative it was signed with.
+      representative: signed.contract_snapshot?.company?.representative || null,
       signerName: signed.signer_name,
       birthDate: signed.signer_birth_date,
       phone: signed.signer_phone,

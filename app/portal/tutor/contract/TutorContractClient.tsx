@@ -16,6 +16,7 @@ export type SignedContractReceipt = {
   id: string;
   version: string;
   contractHash: string;
+  representative: string | null;
   signerName: string;
   birthDate: string;
   phone: string;
@@ -158,7 +159,7 @@ export default function TutorContractClient({
 
         <div className={styles.companyBlock}>
           <div><span>{l("회사", "Company")}</span><b>{TUTOR_CONTRACT_COMPANY.legalName}</b></div>
-          <div><span>{l("대표이사", "Representative")}</span><b>{TUTOR_CONTRACT_COMPANY.representative}</b></div>
+          <div><span>{l("대표이사", "Representative")}</span><b>{receipt?.representative || TUTOR_CONTRACT_COMPANY.representative}</b></div>
           <div><span>{l("주소", "Address")}</span><b>{TUTOR_CONTRACT_COMPANY.address}</b></div>
         </div>
 
