@@ -18,11 +18,12 @@ const sections = [
   ["account", "3. Accounts and security"],
   ["children", "4. Minors"],
   ["lessons", "5. Consultations, matching, and lessons"],
-  ["conduct", "6. User obligations"],
-  ["ip", "7. Intellectual property"],
-  ["availability", "8. Changes, suspension, and termination"],
-  ["liability", "9. Liability and disputes"],
-  ["changes", "10. Changes to these terms"],
+  ["refund", "6. Refund policy"],
+  ["conduct", "7. User obligations"],
+  ["ip", "8. Intellectual property"],
+  ["availability", "9. Changes, suspension, and termination"],
+  ["liability", "10. Liability and disputes"],
+  ["changes", "11. Changes to these terms"],
 ];
 
 export default function EnglishTermsPage() {
@@ -57,8 +58,8 @@ export default function EnglishTermsPage() {
               These terms apply to Seonbae&apos;s public website, member accounts,
               learning portal, consultations, tutor discovery and matching, and
               related services. Separately confirmed terms for a lesson&apos;s subject,
-              schedule, frequency, fees, cancellation, and refund take priority
-              for that engagement.
+              schedule, frequency, and fees take priority for that engagement.
+              Cancellations and refunds follow <a href="#refund">6. Refund policy</a>.
             </p>
           </section>
 
@@ -113,8 +114,9 @@ export default function EnglishTermsPage() {
               Consultations and recommendations use the goals, level, and schedule
               supplied by the user and the tutor&apos;s expertise and availability. The
               final tutor, format, schedule, and fees are confirmed separately.
-              Schedule changes, absences, cancellations, and refunds follow the
-              individual contract or confirmed notice.
+              Schedule changes and absences follow the individual contract or
+              confirmed notice. Cancellations and refunds follow{" "}
+              <a href="#refund">6. Refund policy</a>.
             </p>
             <p>
               Users must provide information needed to conduct lessons and respect
@@ -135,8 +137,29 @@ export default function EnglishTermsPage() {
             </p>
           </section>
 
+          <section id="refund">
+            <h2>6. Refund policy</h2>
+            <h3>6.1 Cancelling before lessons start</h3>
+            <ul>
+              <li>Cancelled at least 4 days before the lesson start date: 100% of the amount paid is refunded</li>
+              <li>Cancelled from 3 days before the lesson start date through the day before: 90% of the amount paid is refunded</li>
+              <li>Cancellation requested on the day of the lesson: that month&apos;s lessons are not refundable</li>
+            </ul>
+            <h3>6.2 Cancelling after lessons start</h3>
+            <ul>
+              <li>Fees for the month in which the first lesson takes place are not refunded, and that month&apos;s lessons go ahead as scheduled.</li>
+              <li>For later months, you may request cancellation and a refund one month at a time.</li>
+              <li>If you paid for several months at once, the refundable amount is calculated from the cancellation date and the lessons not yet held.</li>
+            </ul>
+            <h3>6.3 Requesting a refund</h3>
+            <ul>
+              <li>To request a refund, contact <a href="mailto:admissions@seonbaetutor.com">Seonbae customer support</a>.</li>
+              <li>The refund amount and process are confirmed based on the lessons actually held and the date of the refund request.</li>
+            </ul>
+          </section>
+
           <section id="conduct">
-            <h2>6. User obligations</h2>
+            <h2>7. User obligations</h2>
             <ul>
               <li>Do not use, share, sell, or impersonate another person&apos;s account</li>
               <li>Do not attempt unauthorized access to services, databases, or accounts</li>
@@ -152,7 +175,7 @@ export default function EnglishTermsPage() {
           </section>
 
           <section id="ip">
-            <h2>7. Intellectual property</h2>
+            <h2>8. Intellectual property</h2>
             <p>
               Rights in the website design, marks, database arrangement, educational
               content, and materials belong to Seonbae or their lawful owners. Users
@@ -163,7 +186,7 @@ export default function EnglishTermsPage() {
           </section>
 
           <section id="availability">
-            <h2>8. Changes, suspension, and termination</h2>
+            <h2>9. Changes, suspension, and termination</h2>
             <p>
               We may change or temporarily suspend part of the service for quality,
               security, maintenance, legal compliance, or events beyond reasonable
@@ -175,7 +198,7 @@ export default function EnglishTermsPage() {
           </section>
 
           <section id="liability">
-            <h2>9. Liability and disputes</h2>
+            <h2>10. Liability and disputes</h2>
             <p>
               Seonbae is responsible under applicable law for harm caused intentionally
               or negligently. Liability may be limited for harm caused by the user, a
@@ -191,7 +214,7 @@ export default function EnglishTermsPage() {
           </section>
 
           <section id="changes">
-            <h2>10. Changes to these terms</h2>
+            <h2>11. Changes to these terms</h2>
             <p>
               We announce the effective date and reason for a change at least seven
               days in advance. A material adverse change is announced at least 30 days
