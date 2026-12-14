@@ -48,7 +48,7 @@ export default function EnglishTermsPage() {
 
         <article className={styles.document}>
           <p className={styles.notice}>
-            Effective September 7, 2026 · Service provider: Seonbae · Contact: {" "}
+            Effective December 14, 2026 · Service provider: Seonbae · Contact: {" "}
             <a href="mailto:admissions@seonbaetutor.com">admissions@seonbaetutor.com</a>
           </p>
 
@@ -150,6 +150,7 @@ export default function EnglishTermsPage() {
               <li>Fees for the month in which the first lesson takes place are not refunded, and that month&apos;s lessons go ahead as scheduled.</li>
               <li>For later months, you may request cancellation and a refund one month at a time.</li>
               <li>If you paid for several months at once, the refundable amount is calculated from the cancellation date and the lessons not yet held.</li>
+              <li>If a lesson falls short because of Seonbae, we re-teach it or refund it regardless of the rules above.</li>
             </ul>
             <h3>6.3 Requesting a refund</h3>
             <ul>

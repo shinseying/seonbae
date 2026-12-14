@@ -45,7 +45,7 @@ export default function TermsPage() {
         </nav>
         <article className={styles.document}>
           <p className={styles.notice}>
-            시행일: 2026년 9월 7일 · 서비스 제공자: 선배(Seonbae) · 문의:{" "}
+            시행일: 2026년 12월 14일 · 서비스 제공자: 선배(Seonbae) · 문의:{" "}
             <a href="mailto:admissions@seonbaetutor.com">admissions@seonbaetutor.com</a>
           </p>
 
@@ -142,6 +142,7 @@ export default function TermsPage() {
               <li>첫 수업이 진행된 달의 수업료는 환불하지 않으며, 해당 월의 수업은 예정된 일정에 따라 진행됩니다.</li>
               <li>이후 달의 수업은 월 단위로 취소 및 환불을 신청할 수 있습니다.</li>
               <li>여러 달의 수업료를 한 번에 결제한 경우, 환불 대상 금액은 취소 시점과 미진행 수업 내역을 기준으로 산정합니다.</li>
+              <li>선배의 책임으로 수업이 기준에 못 미친 경우에는 위 기준과 관계없이 다시 수업하거나 환불합니다.</li>
             </ul>
             <h3>6.3 환불 신청</h3>
             <ul>
