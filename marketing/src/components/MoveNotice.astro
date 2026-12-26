@@ -1,0 +1,37 @@
+---
+// Temporary notice for the January 3, 2027 server move. Delete this component,
+// its use in Base.astro and the notice in both privacy policies afterwards.
+import T from './T.astro';
+import { localeFromPath, localePath } from '../i18n/locale';
+const locale = localeFromPath(Astro.url.pathname);
+---
+<a class="move-notice" href={localePath('/privacy', locale)}>
+  <span class="container move-notice__inner">
+    <T
+      en="Seonbae will be briefly unavailable on Sunday, January 3, 02:00–02:30 KST while we move servers. Please log in again afterwards. The country where we store personal data will also change."
+      ko="1월 3일(일) 02:00~02:30 서버 이전으로 서비스가 잠시 중단됩니다. 이후 다시 로그인해 주세요. 개인정보 보관 국가도 변경됩니다."
+    />
+    {' '}
+    <T class="move-notice__more" en="Learn more" ko="자세히 보기" />
+  </span>
+</a>
+
+<style>
+  .move-notice {
+    display: block;
+    padding-block: 10px;
+    background: var(--butter);
+    color: var(--ink);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    text-align: center;
+    word-break: keep-all;
+  }
+  .move-notice__inner { display: block; }
+  .move-notice :global(.move-notice__more) {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+</style>

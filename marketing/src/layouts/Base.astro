@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import MoveNotice from '../components/MoveNotice.astro';
 import UtilityBar from '../components/UtilityBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -150,6 +151,7 @@ const still = Astro.url.searchParams.has('still');
   </head>
   <body>
     <a href="#main" class="skip-link"><T en="Skip to content" ko="본문으로 바로가기" /></a>
+    <MoveNotice />
     <UtilityBar />
     <Header heroDark={heroDark} active={active} />
     <main id="main">
